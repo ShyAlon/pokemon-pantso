@@ -76,7 +76,10 @@ function renderTeamGrid(spentStone = null) {
         ${renderFightStatus(fightStatus)}
         ${Game.teamContext !== 'battle' && !Game.pendingEvolution ?
           (Object.keys(evolutions).length > 1 ?
-            `<button class="evolve-btn" aria-label="Evolve ${species.name}" onclick="event.stopPropagation();requestEvolution('${p.id}')">✨ Evolve<small>Choose a path</small></button>` :
+            `<button class="evolve-btn branching-evolution" aria-label="Evolve ${species.name}" aria-haspopup="dialog" aria-describedby="evolution-branches-${p.id}" onclick="event.stopPropagation();requestEvolution('${p.id}')">
+              <svg class="branch-evolution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-7L4 7m8 8 8-8M4 13V7h6m4 0h6v6"/></svg>
+              Evolve<small id="evolution-branches-${p.id}">Choose a path · ${Object.keys(evolutions).length} options</small>
+            </button>` :
             renderEvolutionOptions(p)) : ''}
         ${isPendingEvolution ? '<div class="hard-status">✨ Evolving</div>' : ''}
         ${canRelease ? `<button class="release-btn" onclick="event.stopPropagation();releaseForEvolution('${p.id}')">🕊️ RELEASE</button>` : ''}

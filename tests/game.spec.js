@@ -92,7 +92,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     await waitForGameReady(page);
 
     const speciesLog = logs.find(l => l.includes('[Bantso:species] Loaded'));
-    expect(speciesLog).toContain('30 regular and 14 legendary species');
+    expect(speciesLog).toContain('67 regular and 14 legendary species');
   });
 
   test('renders Ronny Hamudi as a Ground-type wild Pokémon with 380 HP', async ({ page }) => {
@@ -277,7 +277,11 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     await page.locator('#team-access-btn').click();
 
     const eevee = page.locator('.team-card').filter({ has: page.getByText('Eevee', { exact: true }) });
-    await eevee.getByRole('button', { name: 'Evolve Eevee', exact: true }).click();
+    const branchButton = eevee.getByRole('button', { name: 'Evolve Eevee', exact: true });
+    await expect(branchButton).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(branchButton).toHaveAccessibleDescription('Choose a path · 8 options');
+    await expect(branchButton.locator('.branch-evolution-icon')).toBeVisible();
+    await branchButton.click();
     const choices = page.getByRole('dialog', { name: 'Evolve Eevee', exact: true });
     await expect(choices).toBeVisible();
     await expect(choices.locator('.evolve-btn')).toHaveText([
@@ -706,7 +710,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
       };
     });
     expect(map).toEqual({
-      types: ['dawn', 'fire', 'ice', 'leaf', 'moon', 'shiny', 'sun', 'thunder', 'water'],
+      types: ['dawn', 'dusk', 'fire', 'ice', 'leaf', 'moon', 'oval', 'shiny', 'sun', 'thunder', 'water'],
       stormOverTrees: true,
       riverSpansMap: true,
       riverConnected: true,

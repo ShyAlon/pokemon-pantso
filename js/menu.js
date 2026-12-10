@@ -45,6 +45,17 @@ function setupTimeSettings() {
   });
 }
 
+function renderStoneEvolutionGuide() {
+  $('#manual-stone-evolutions').innerHTML = Object.entries(STONES).map(([type, stone]) => {
+    const routes = Object.entries(EVOLUTION_MAP).flatMap(([from, options]) =>
+      Object.entries(options).filter(([method]) => method === type)
+        .map(([, to]) => ({ from: getSpecies(from), to: getSpecies(to) }))
+    ).sort((a, b) => a.from.dex - b.from.dex);
+    return `<details><summary>${stone.icon} ${stone.name}${stone.special ? ' (special item)' : ''} · ${routes.length} evolutions</summary>
+      <ul>${routes.map(({ from, to }) => `<li>${from.name} → ${to.name}</li>`).join('')}</ul></details>`;
+  }).join('');
+}
+
 function setupManual() {
   const dialog = $('#manual-dialog');
   const tabList = dialog.querySelector('.manual-tabs');
@@ -61,6 +72,7 @@ function setupManual() {
 
   $('#menu-manual').addEventListener('click', () => {
     closeMenu();
+    renderStoneEvolutionGuide();
     dialog.showModal();
   });
   dialog.addEventListener('close', () => $('#menu-btn').focus());

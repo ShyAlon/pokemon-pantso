@@ -40,7 +40,7 @@ pokemon/
 │   ├── db.js               ← IndexedDB wrapper (open, get, put, clear)
 │   ├── persist.js          ← Save/load game, heal Pokémon, clear all data
 │   ├── audio.js            ← Web Audio API: SFX + procedural theme music
-│   ├── species.js          ← 20 Pokémon: stats, types, lore, type effectiveness
+│   ├── species.js          ← 191 species/forms: stats, types, lore, type effectiveness
 │   ├── ui.js               ← DOM helpers ($, $$), showScreen, progress bar
 │   ├── effects.js          ← Animations: confetti, shake, flash, catch sequence
 │   ├── battle.js           ← Forest battle system + attack narration + flee
@@ -131,7 +131,7 @@ When a **random encounter** triggers (not from a hint tile):
 
 ### 3. Type Effectiveness
 
-All 20 Pokémon have canonical types (1–2 each). Attacks apply the full **18-type effectiveness chart**:
+All Pokémon have canonical types (1–2 each). Attacks apply the full **18-type effectiveness chart**:
 
 | Multiplier | Meaning | Example |
 |-----------|---------|---------|
@@ -320,7 +320,7 @@ Game state is saved to **IndexedDB** (via a thin native wrapper in `db.js`):
 
 ---
 
-## Pokémon Species (20 Total)
+## Original Pokémon Species (launch roster)
 
 | # | Name | Types | Pokédex | Base HP | Base DMG |
 |---|------|-------|---------|---------|----------|
@@ -407,7 +407,7 @@ The Playwright config automatically starts `python3 -m http.server 8080` before 
 |---|------|-------------------|
 | 1 | Page load | Forest grid renders, child character visible, no errors |
 | 2 | Version banner | `v2.1.0` and `INIT COMPLETE` logged to console |
-| 3 | Species loaded | All 20 species initialized |
+| 3 | Species loaded | 67 regular and 14 legendary wild species initialized |
 | 4 | Tile click | Child character moves on grid click |
 | 5 | Team overlay | Opens from forest, shows cards with type badges, closes |
 | 6 | Lore modal | Opens from team card info button, shows lore text |
@@ -543,3 +543,52 @@ these stones immediately; no save reset is required.
 As with the existing roster, only listed stones cost items. Tyrogue's Attack/Defense
 comparison, Gallade/Froslass gender restrictions, special apples, trade requirements,
 and Hydrapple's move requirement are simplified into explicit choices.
+
+### Complete stone coverage (ordinary forms through Paldea)
+
+Bantso now has all ten standard evolution stones: Fire, Water, Thunder, Leaf,
+Moon, Sun, Shiny, Dusk, Dawn, and Ice. The special **Oval Stone** is also included.
+“Twilight Stone” is not the English name used here; look for **Dusk Stone**.
+Dusk Stones appear on rocky ground; Oval Stones appear on grass. Both join the
+normal collectible rotation in every region and work with existing saves.
+
+The roster contains **191 species/forms**, including **67 regular wild entries**,
+14 legendary/mythical wild entries, and 110 evolved entries. This expansion adds
+84 species/forms. Every ordinary-form stone evolution family has an encounterable
+starter and its complete progression, with 49 stone-consuming routes in total.
+Pichu, Igglybuff, and Pineco also complete the earlier stages of existing families;
+existing wild encounters and save identifiers are preserved.
+
+The manual’s Stones tab has an expandable reference for each stone. It lists
+all supported routes, and is generated from the same progression data as the
+team cards. Branching cards show a forked-arrow icon and the number of options;
+selecting one opens the evolution dialog.
+
+| Stone | Supported evolution routes |
+| --- | --- |
+| Water Stone | Shellder → Cloyster; Staryu → Starmie; Lombre → Ludicolo; Panpour → Simipour; Poliwhirl → Poliwrath; Eevee → Vaporeon |
+| Thunder Stone | Nosepass → Probopass; Eelektrik → Eelektross; Charjabug → Vikavolt; Tadbulb → Bellibolt; Eevee → Jolteon; Pikachu → Raichu; Magneton → Magnezone |
+| Fire Stone | Vulpix → Ninetales; Pansear → Simisear; Capsakid → Scovillain; Eevee → Flareon; Growlithe → Arcanine |
+| Leaf Stone | Weepinbell → Victreebel; Exeggcute → Exeggutor; Nuzleaf → Shiftry; Pansage → Simisage; Gloom → Vileplume; Eevee → Leafeon |
+| Ice Stone | Crabrawler → Crabominable; Cetoddle → Cetitan; Eevee → Glaceon |
+| Moon Stone | Nidorina → Nidoqueen; Nidorino → Nidoking; Clefairy → Clefable; Skitty → Delcatty; Munna → Musharna; Jigglypuff → Wigglytuff |
+| Sun Stone | Sunkern → Sunflora; Cottonee → Whimsicott; Petilil → Lilligant; Helioptile → Heliolisk; Gloom → Bellossom |
+| Dusk Stone | Murkrow → Honchkrow; Misdreavus → Mismagius; Lampent → Chandelure; Doublade → Aegislash |
+| Oval Stone (special item) | Happiny → Chansey |
+| Dawn Stone | Kirlia → Gallade; Snorunt → Froslass |
+| Shiny Stone | Roselia → Roserade; Minccino → Cinccino; Floette → Florges; Togetic → Togekiss |
+
+Coverage was audited against [Pokémon Database’s stone evolution reference](https://pokemondb.net/evolution/stone),
+[the Dusk Stone reference](https://bulbapedia.bulbagarden.net/wiki/Dusk_Stone), and
+[the Oval Stone reference](https://bulbapedia.bulbagarden.net/wiki/Oval_Stone).
+Dex IDs and types were checked against PokéAPI’s public Pokémon/type tables.
+The fixture in `tests/fixtures/stone-families.json` independently records the
+expected paths and regional starters for regression tests.
+
+The scope is ordinary forms through Paldea. Regional variants, Mega Evolutions,
+fossils, battle-only form changes, and the full set of other evolution items
+(such as Metal Coat, special apples, armor, and trading items) are not added by
+this stone expansion. Existing non-stone routes retain Bantso’s simplified rules.
+The Oval Stone normally involves holding an item and leveling in daytime; here
+it is consumed directly on Happiny. Aegislash uses its Shield Forme artwork and
+Steel/Ghost typing; battle-only stance switching is not simulated.

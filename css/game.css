@@ -1429,3 +1429,9 @@ body {
 #evolution-dialog button:disabled { background: #34324e; border-color: #ffffff40; cursor: default; color: #c4c4cf; }
 #evolution-dialog button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 #evolution-dialog .evolution-cancel { width: 100%; margin-top: 16px; background: #41415c; }
+
+.team-card .branching-evolution { min-height: 64px; }
+.branch-evolution-icon { width: 26px; height: 26px; vertical-align: middle; margin-right: 4px; color: #ffe36d; }
+
+#manual-stone-evolutions details { margin: 12px 0; padding: 8px; border: 1px solid #ffffff40; border-radius: 10px; }
+#manual-stone-evolutions summary { cursor: pointer; min-height: 48px; padding: 10px 4px; font-weight: 700; }

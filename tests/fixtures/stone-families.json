@@ -1,0 +1,798 @@
+[
+  {
+    "root": "nidoran-f",
+    "name": "Nidoran ♀",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "nidoran-f",
+        "toId": "nidorina",
+        "stone": "none"
+      },
+      {
+        "fromId": "nidorina",
+        "toId": "nidoqueen",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "nidoran-m",
+    "name": "Nidoran ♂",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "nidoran-m",
+        "toId": "nidorino",
+        "stone": "none"
+      },
+      {
+        "fromId": "nidorino",
+        "toId": "nidoking",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "cleffa",
+    "name": "Cleffa",
+    "regions": [
+      "Kanto",
+      "Sinnoh"
+    ],
+    "steps": [
+      {
+        "fromId": "cleffa",
+        "toId": "clefairy",
+        "stone": "none"
+      },
+      {
+        "fromId": "clefairy",
+        "toId": "clefable",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "vulpix",
+    "name": "Vulpix",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "vulpix",
+        "toId": "ninetales",
+        "stone": "fire"
+      }
+    ]
+  },
+  {
+    "root": "bellsprout",
+    "name": "Bellsprout",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "bellsprout",
+        "toId": "weepinbell",
+        "stone": "none"
+      },
+      {
+        "fromId": "weepinbell",
+        "toId": "victreebel",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "shellder",
+    "name": "Shellder",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "shellder",
+        "toId": "cloyster",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "exeggcute",
+    "name": "Exeggcute",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "exeggcute",
+        "toId": "exeggutor",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "staryu",
+    "name": "Staryu",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "staryu",
+        "toId": "starmie",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "sunkern",
+    "name": "Sunkern",
+    "regions": [
+      "Johto"
+    ],
+    "steps": [
+      {
+        "fromId": "sunkern",
+        "toId": "sunflora",
+        "stone": "sun"
+      }
+    ]
+  },
+  {
+    "root": "murkrow",
+    "name": "Murkrow",
+    "regions": [
+      "Johto",
+      "Sinnoh"
+    ],
+    "steps": [
+      {
+        "fromId": "murkrow",
+        "toId": "honchkrow",
+        "stone": "dusk"
+      }
+    ]
+  },
+  {
+    "root": "misdreavus",
+    "name": "Misdreavus",
+    "regions": [
+      "Johto",
+      "Sinnoh"
+    ],
+    "steps": [
+      {
+        "fromId": "misdreavus",
+        "toId": "mismagius",
+        "stone": "dusk"
+      }
+    ]
+  },
+  {
+    "root": "lotad",
+    "name": "Lotad",
+    "regions": [
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "lotad",
+        "toId": "lombre",
+        "stone": "none"
+      },
+      {
+        "fromId": "lombre",
+        "toId": "ludicolo",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "seedot",
+    "name": "Seedot",
+    "regions": [
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "seedot",
+        "toId": "nuzleaf",
+        "stone": "none"
+      },
+      {
+        "fromId": "nuzleaf",
+        "toId": "shiftry",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "nosepass",
+    "name": "Nosepass",
+    "regions": [
+      "Hoenn",
+      "Sinnoh"
+    ],
+    "steps": [
+      {
+        "fromId": "nosepass",
+        "toId": "probopass",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "skitty",
+    "name": "Skitty",
+    "regions": [
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "skitty",
+        "toId": "delcatty",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "budew",
+    "name": "Budew",
+    "regions": [
+      "Sinnoh",
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "budew",
+        "toId": "roselia",
+        "stone": "none"
+      },
+      {
+        "fromId": "roselia",
+        "toId": "roserade",
+        "stone": "shiny"
+      }
+    ]
+  },
+  {
+    "root": "happiny",
+    "name": "Happiny",
+    "regions": [
+      "Sinnoh"
+    ],
+    "steps": [
+      {
+        "fromId": "happiny",
+        "toId": "chansey",
+        "stone": "oval"
+      },
+      {
+        "fromId": "chansey",
+        "toId": "blissey",
+        "stone": "none"
+      }
+    ]
+  },
+  {
+    "root": "pansage",
+    "name": "Pansage",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "pansage",
+        "toId": "simisage",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "pansear",
+    "name": "Pansear",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "pansear",
+        "toId": "simisear",
+        "stone": "fire"
+      }
+    ]
+  },
+  {
+    "root": "panpour",
+    "name": "Panpour",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "panpour",
+        "toId": "simipour",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "munna",
+    "name": "Munna",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "munna",
+        "toId": "musharna",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "cottonee",
+    "name": "Cottonee",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "cottonee",
+        "toId": "whimsicott",
+        "stone": "sun"
+      }
+    ]
+  },
+  {
+    "root": "petilil",
+    "name": "Petilil",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "petilil",
+        "toId": "lilligant",
+        "stone": "sun"
+      }
+    ]
+  },
+  {
+    "root": "minccino",
+    "name": "Minccino",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "minccino",
+        "toId": "cinccino",
+        "stone": "shiny"
+      }
+    ]
+  },
+  {
+    "root": "tynamo",
+    "name": "Tynamo",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "tynamo",
+        "toId": "eelektrik",
+        "stone": "none"
+      },
+      {
+        "fromId": "eelektrik",
+        "toId": "eelektross",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "litwick",
+    "name": "Litwick",
+    "regions": [
+      "Unova"
+    ],
+    "steps": [
+      {
+        "fromId": "litwick",
+        "toId": "lampent",
+        "stone": "none"
+      },
+      {
+        "fromId": "lampent",
+        "toId": "chandelure",
+        "stone": "dusk"
+      }
+    ]
+  },
+  {
+    "root": "flabebe",
+    "name": "Flabébé",
+    "regions": [
+      "Kalos"
+    ],
+    "steps": [
+      {
+        "fromId": "flabebe",
+        "toId": "floette",
+        "stone": "none"
+      },
+      {
+        "fromId": "floette",
+        "toId": "florges",
+        "stone": "shiny"
+      }
+    ]
+  },
+  {
+    "root": "honedge",
+    "name": "Honedge",
+    "regions": [
+      "Kalos"
+    ],
+    "steps": [
+      {
+        "fromId": "honedge",
+        "toId": "doublade",
+        "stone": "none"
+      },
+      {
+        "fromId": "doublade",
+        "toId": "aegislash",
+        "stone": "dusk"
+      }
+    ]
+  },
+  {
+    "root": "helioptile",
+    "name": "Helioptile",
+    "regions": [
+      "Kalos"
+    ],
+    "steps": [
+      {
+        "fromId": "helioptile",
+        "toId": "heliolisk",
+        "stone": "sun"
+      }
+    ]
+  },
+  {
+    "root": "grubbin",
+    "name": "Grubbin",
+    "regions": [
+      "Alola"
+    ],
+    "steps": [
+      {
+        "fromId": "grubbin",
+        "toId": "charjabug",
+        "stone": "none"
+      },
+      {
+        "fromId": "charjabug",
+        "toId": "vikavolt",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "crabrawler",
+    "name": "Crabrawler",
+    "regions": [
+      "Alola"
+    ],
+    "steps": [
+      {
+        "fromId": "crabrawler",
+        "toId": "crabominable",
+        "stone": "ice"
+      }
+    ]
+  },
+  {
+    "root": "tadbulb",
+    "name": "Tadbulb",
+    "regions": [
+      "Paldea"
+    ],
+    "steps": [
+      {
+        "fromId": "tadbulb",
+        "toId": "bellibolt",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "capsakid",
+    "name": "Capsakid",
+    "regions": [
+      "Paldea"
+    ],
+    "steps": [
+      {
+        "fromId": "capsakid",
+        "toId": "scovillain",
+        "stone": "fire"
+      }
+    ]
+  },
+  {
+    "root": "cetoddle",
+    "name": "Cetoddle",
+    "regions": [
+      "Paldea"
+    ],
+    "steps": [
+      {
+        "fromId": "cetoddle",
+        "toId": "cetitan",
+        "stone": "ice"
+      }
+    ]
+  },
+  {
+    "root": "pichu",
+    "name": "Pichu",
+    "regions": [
+      "Johto"
+    ],
+    "steps": [
+      {
+        "fromId": "pichu",
+        "toId": "pikachu",
+        "stone": "none"
+      },
+      {
+        "fromId": "pikachu",
+        "toId": "raichu",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "igglybuff",
+    "name": "Igglybuff",
+    "regions": [
+      "Johto"
+    ],
+    "steps": [
+      {
+        "fromId": "igglybuff",
+        "toId": "jigglypuff",
+        "stone": "none"
+      },
+      {
+        "fromId": "jigglypuff",
+        "toId": "wigglytuff",
+        "stone": "moon"
+      }
+    ]
+  },
+  {
+    "root": "oddish",
+    "name": "Oddish",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "oddish",
+        "toId": "gloom",
+        "stone": "none"
+      },
+      {
+        "fromId": "gloom",
+        "toId": "vileplume",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "oddish",
+    "name": "Oddish",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "oddish",
+        "toId": "gloom",
+        "stone": "none"
+      },
+      {
+        "fromId": "gloom",
+        "toId": "bellossom",
+        "stone": "sun"
+      }
+    ]
+  },
+  {
+    "root": "growlithe",
+    "name": "Growlithe",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "growlithe",
+        "toId": "arcanine",
+        "stone": "fire"
+      }
+    ]
+  },
+  {
+    "root": "poliwag",
+    "name": "Poliwag",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "poliwag",
+        "toId": "poliwhirl",
+        "stone": "none"
+      },
+      {
+        "fromId": "poliwhirl",
+        "toId": "poliwrath",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "magnemite",
+    "name": "Magnemite",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "magnemite",
+        "toId": "magneton",
+        "stone": "none"
+      },
+      {
+        "fromId": "magneton",
+        "toId": "magnezone",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "togepi",
+    "name": "Togepi",
+    "regions": [
+      "Johto"
+    ],
+    "steps": [
+      {
+        "fromId": "togepi",
+        "toId": "togetic",
+        "stone": "none"
+      },
+      {
+        "fromId": "togetic",
+        "toId": "togekiss",
+        "stone": "shiny"
+      }
+    ]
+  },
+  {
+    "root": "ralts",
+    "name": "Ralts",
+    "regions": [
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "ralts",
+        "toId": "kirlia",
+        "stone": "none"
+      },
+      {
+        "fromId": "kirlia",
+        "toId": "gallade",
+        "stone": "dawn"
+      }
+    ]
+  },
+  {
+    "root": "snorunt",
+    "name": "Snorunt",
+    "regions": [
+      "Hoenn"
+    ],
+    "steps": [
+      {
+        "fromId": "snorunt",
+        "toId": "froslass",
+        "stone": "dawn"
+      }
+    ]
+  },
+  {
+    "root": "eevee",
+    "name": "Eevee",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "eevee",
+        "toId": "vaporeon",
+        "stone": "water"
+      }
+    ]
+  },
+  {
+    "root": "eevee",
+    "name": "Eevee",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "eevee",
+        "toId": "jolteon",
+        "stone": "thunder"
+      }
+    ]
+  },
+  {
+    "root": "eevee",
+    "name": "Eevee",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "eevee",
+        "toId": "flareon",
+        "stone": "fire"
+      }
+    ]
+  },
+  {
+    "root": "eevee",
+    "name": "Eevee",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "eevee",
+        "toId": "leafeon",
+        "stone": "leaf"
+      }
+    ]
+  },
+  {
+    "root": "eevee",
+    "name": "Eevee",
+    "regions": [
+      "Kanto"
+    ],
+    "steps": [
+      {
+        "fromId": "eevee",
+        "toId": "glaceon",
+        "stone": "ice"
+      }
+    ]
+  }
+]

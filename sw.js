@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokemon-bantso-v33';
+const CACHE_NAME = 'pokemon-bantso-v34';
 const urlsToCache = [
   './',
   'index.html',
