@@ -186,6 +186,13 @@
     <div class="team-grid" id="team-grid"></div>
   </div>
 
+  <dialog id="evolution-dialog" onkeydown="handleEvolutionDialogKeydown(event)" aria-labelledby="evolution-dialog-title" aria-describedby="evolution-dialog-help">
+    <h2 id="evolution-dialog-title" tabindex="-1" autofocus>Choose an evolution</h2>
+    <p id="evolution-dialog-help">Choose a path. This choice is permanent.</p>
+    <div id="evolution-options"></div>
+    <form method="dialog"><button class="evolution-cancel">Cancel</button></form>
+  </dialog>
+
   <!-- Lore Modal -->
   <div id="lore-modal">
     <div class="lore-card">
@@ -195,6 +202,7 @@
       </div>
       <div class="lore-name" id="lore-name"></div>
       <div class="lore-text" id="lore-text"></div>
+      <div id="lore-evolutions" aria-label="Evolution paths"></div>
       <div class="lore-matchups">
         <div class="lore-matchup prey"><span>🎯 Prey</span><strong id="lore-prey"></strong></div>
         <div class="lore-matchup predator"><span>⚠️ Predators</span><strong id="lore-predators"></strong></div>
@@ -250,20 +258,37 @@
         <dt>🍃 Leaf Stone</dt><dd>Look for a green leaf marker on a tile with trees.</dd>
         <dt>❄️ Ice Stone</dt><dd>Look for a snowflake marker on the glacier near the bottom of the map.</dd>
         <dt>🌙 Moon Stone</dt><dd>Look for a crescent moon marker on the gray rocky outcrop on the right side of the map.</dd>
+        <dt>☀️ Sun Stone</dt><dd>Look for a sun marker on the fiery ground.</dd>
+        <dt>🌅 Dawn Stone</dt><dd>Look for a sunrise marker along the river.</dd>
         <dt>✨ Shiny Stone</dt><dd>Look for a pale gem with a pulsing glint. It can appear on any terrain.</dd>
       </dl>
     </section>
     <section class="manual-panel" role="tabpanel" id="manual-evolve" aria-labelledby="manual-tab-evolve" tabindex="0" hidden>
       <h3>Evolve from My Team</h3>
-      <p>Open your backpack in the forest and tap the evolution you want on a Pokémon's card. If the button is disabled, the note underneath names the stone you need. An evolution uses one of the listed stones. Options with no stone listed can evolve without one.</p>
-      <h3>Eevee's stone evolutions</h3>
+      <p>Open your backpack in the forest and tap Evolve on a Pokémon's card. For branching Pokémon, a dialog shows each destination, its types, and its stone cost. Choose a destination or tap Cancel to keep your Pokémon as it is. If the button is disabled, the note underneath names the stone you need. An evolution uses one of the listed stones. Options with no stone listed can evolve without one.</p>
+      <p>Evolution paths follow the official Pokédex. Bantso simplifies level, friendship, trade, held-item, and training requirements into immediate choices; only the listed stones cost an item. Regional forms and Mega Evolutions are not included. Ronny Hamudi and King Ronny are custom characters.</p>
+      <h3>Eevee’s eight paths</h3>
       <ul>
         <li>Water Stone → Vaporeon</li>
         <li>Thunder Stone → Jolteon</li>
         <li>Fire Stone → Flareon</li>
         <li>Leaf Stone → Leafeon</li>
         <li>Ice Stone → Glaceon</li>
+        <li>Psychic path → Espeon; Dark path → Umbreon; Fairy path → Sylveon (no stone needed in Bantso)</li>
       </ul>
+      <h3>More branching paths</h3>
+      <p>Slowpoke → Slowbro or Slowking. Slowbro does not evolve into Slowking. Kubfu → Urshifu (Single Strike, Fighting/Dark) or Urshifu (Rapid Strike, Fighting/Water). Choose a path in the evolution dialog; evolved forms cannot switch branches.</p>
+      <h3>New branching families</h3>
+      <ul>
+        <li>Oddish → Gloom → Vileplume (Leaf Stone) or Bellossom (Sun Stone)</li>
+        <li>Poliwag → Poliwhirl → Poliwrath (Water Stone) or Politoed (no stone)</li>
+        <li>Tyrogue → Hitmonlee, Hitmonchan, or Hitmontop</li>
+        <li>Ralts → Kirlia → Gardevoir (no stone) or Gallade (Dawn Stone)</li>
+        <li>Snorunt → Glalie (no stone) or Froslass (Dawn Stone)</li>
+        <li>Applin → Flapple, Appletun, or Dipplin → Hydrapple</li>
+      </ul>
+      <p>Find Oddish and Poliwag in Kanto or Johto, Tyrogue in Johto, Ralts in Hoenn, Sinnoh or Kalos, Snorunt in Hoenn, Sinnoh or Galar, and Applin in Galar or Paldea.</p>
+      <p>Sun Stones appear on fiery ground; Dawn Stones appear by rivers. Both join the normal stone rotation. Bantso lets you choose Tyrogue’s style without comparing stats, does not restrict Gallade or Froslass by gender, and simplifies Applin’s special apples and Hydrapple’s move requirement into choices with no stone cost.</p>
       <h3>More stone evolutions</h3>
       <p>Pikachu and Magneton use a Thunder Stone. Growlithe uses a Fire Stone, Jigglypuff uses a Moon Stone, and Togetic uses a Shiny Stone.</p>
       <p>In Hard Mode, you also choose a teammate to release before the evolution goes through.</p>

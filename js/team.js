@@ -15,6 +15,7 @@ function openTeamOverlay(context) {
 function closeTeamOverlay() {
   console.log('[Bantso:team] Closing team overlay');
   $('#team-overlay').classList.remove('active');
+  $('#evolution-dialog').close();
   Game.pendingEvolution = null;
   Game.teamContext = null;
 }
@@ -73,18 +74,10 @@ function renderTeamGrid(spentStone = null) {
         </div>
         <div style="font-size:11px">${Math.max(0,p.currentHp)} / ${stats.maxHp}</div>
         ${renderFightStatus(fightStatus)}
-        ${Game.teamContext !== 'battle' && !Game.pendingEvolution ? Object.entries(evolutions).map(([type, target]) => {
-          const stone = STONES[type];
-          const missing = stone && !canUseEvolutionStone(type);
-          const noteId = `stone-needed-${p.id}-${type}`;
-          return `<div class="evolution-option">
-            <button class="evolve-btn" aria-label="Evolve into ${getSpecies(target).name}" onclick="event.stopPropagation();requestEvolution('${p.id}', '${type}')"
-              ${missing ? `disabled aria-describedby="${noteId}"` : ''}>
-              ${getSpecies(target).name}${stone ? ` <small>${stone.icon} ${stone.name}</small>` : ' <small>No stone needed</small>'}
-            </button>
-            ${missing ? `<small class="missing-stone" id="${noteId}">Needs a ${stone.name}</small>` : ''}
-          </div>`;
-        }).join('') : ''}
+        ${Game.teamContext !== 'battle' && !Game.pendingEvolution ?
+          (Object.keys(evolutions).length > 1 ?
+            `<button class="evolve-btn" aria-label="Evolve ${species.name}" onclick="event.stopPropagation();requestEvolution('${p.id}')">✨ Evolve<small>Choose a path</small></button>` :
+            renderEvolutionOptions(p)) : ''}
         ${isPendingEvolution ? '<div class="hard-status">✨ Evolving</div>' : ''}
         ${canRelease ? `<button class="release-btn" onclick="event.stopPropagation();releaseForEvolution('${p.id}')">🕊️ RELEASE</button>` : ''}
         ${isActive ? '<div style="font-size:12px;color:#FFD700">⭐ Active</div>' : ''}
@@ -103,6 +96,71 @@ function renderTeamGrid(spentStone = null) {
   });
 }
 
+// The same option rendering keeps costs and availability consistent in cards
+// and in the branch picker. Single-path evolutions stay on their team card.
+function renderEvolutionOptions(pokemon, inDialog = false) {
+  return Object.entries(EVOLUTION_MAP[pokemon.speciesId] || {}).map(([type, target]) => {
+    const species = getSpecies(target);
+    const stone = STONES[type];
+    const missing = !canUseEvolutionStone(type);
+    const noteId = `stone-needed-${pokemon.id}-${type}`;
+    const action = inDialog ? 'chooseEvolutionBranch' : 'requestEvolution';
+    return `<div class="evolution-option">
+      <button class="evolve-btn" aria-label="Evolve into ${species.name}"
+        onclick="event.stopPropagation();${action}('${pokemon.id}', '${type}')"
+        ${missing ? `disabled aria-describedby="${noteId}"` : ''}>
+        ${inDialog ? `<span class="branch-emoji" aria-hidden="true">${species.emoji}</span>` : ''}
+        ${species.name}
+        ${inDialog ? `<span class="type-badges">${renderTypeBadges(species.types)}</span>` : ''}
+        <small>${stone ? `${stone.icon} ${stone.name}` : EVOLUTION_CHOICES[type] || 'No stone needed'}</small>
+      </button>
+      ${missing ? `<small class="missing-stone" id="${noteId}">Needs a ${stone.name}</small>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function openEvolutionDialog(pokemonId) {
+  const pokemon = Game.collection.find(candidate => candidate.id === pokemonId);
+  if (!pokemon || Game.busy || Game.teamContext === 'battle' || Game.pendingEvolution) return;
+  const dialog = $('#evolution-dialog');
+  if (dialog.open) return;
+  dialog.dataset.pokemonId = pokemonId;
+  dialog.dataset.speciesId = pokemon.speciesId;
+  $('#evolution-dialog-title').textContent = `Evolve ${getSpecies(pokemon.speciesId).name}`;
+  $('#evolution-options').innerHTML = renderEvolutionOptions(pokemon, true);
+  dialog.showModal();
+}
+
+function handleEvolutionDialogKeydown(event) {
+  if (event.key !== 'Tab') return;
+  const dialog = $('#evolution-dialog');
+  const buttons = [...dialog.querySelectorAll('button:not(:disabled)')];
+  const first = buttons[0];
+  const last = buttons[buttons.length - 1];
+  if (event.shiftKey && (document.activeElement === first || document.activeElement === $('#evolution-dialog-title'))) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+}
+
+function chooseEvolutionBranch(pokemonId, path) {
+  const dialog = $('#evolution-dialog');
+  const pokemon = Game.collection.find(candidate => candidate.id === pokemonId);
+  if (!dialog.open || dialog.dataset.pokemonId !== pokemonId ||
+      pokemon?.speciesId !== dialog.dataset.speciesId) return;
+  // Revalidate on selection: opening the dialog never spends an item or
+  // releases a teammate, and a stale option cannot bypass current resources.
+  if (!checkEvolution(pokemonId, path, 'choose')) {
+    if (pokemon) $('#evolution-options').innerHTML = renderEvolutionOptions(pokemon, true);
+    return;
+  }
+  dialog.close();
+  return requestEvolution(pokemonId, path);
+}
+
 function renderFightStatus(status) {
   if (!status) return '';
   const icon = status.type === 'adjusting' ? '🧭' : '😴';
@@ -111,7 +169,7 @@ function renderFightStatus(status) {
 
 function canUseEvolutionStone(stoneType) {
   const count = Game.stones[stoneType];
-  return stoneType === 'none' || (Object.hasOwn(STONES, stoneType) && Number.isInteger(count) && count > 0);
+  return stoneType === 'none' || Object.hasOwn(EVOLUTION_CHOICES, stoneType) || (Object.hasOwn(STONES, stoneType) && Number.isInteger(count) && count > 0);
 }
 
 function checkEvolution(pokemonId, requestedStone, phase) {
@@ -129,7 +187,7 @@ function checkEvolution(pokemonId, requestedStone, phase) {
   if (Game.busy) reason = 'Game is busy';
   else if (Game.teamContext === 'battle') reason = 'Evolution is unavailable during battle';
   else if (!pokemon) reason = 'Pokémon is missing';
-  else if (!evolution) reason = 'No evolution for the selected stone';
+  else if (!evolution) reason = 'No evolution for the selected path';
   else if (!canUseEvolutionStone(stoneType)) reason = 'Required stone is missing or its count is invalid';
   if (reason) {
     console.warn('[Bantso:evolution] Blocked', { ...details, reason });
@@ -143,6 +201,10 @@ function requestEvolution(pokemonId, stoneType) {
   if (Game.pendingEvolution) {
     console.warn('[Bantso:evolution] Blocked', { pokemonId, stoneType, reason: 'Another evolution is pending' });
     return;
+  }
+  const pokemon = Game.collection.find(candidate => candidate.id === pokemonId);
+  if (stoneType == null && Object.keys(EVOLUTION_MAP[pokemon?.speciesId] || {}).length > 1) {
+    return openEvolutionDialog(pokemonId);
   }
   if (!Game.hardMode) return evolvePokemon(pokemonId, stoneType);
   const attempt = checkEvolution(pokemonId, stoneType, 'request');

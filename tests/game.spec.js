@@ -92,7 +92,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     await waitForGameReady(page);
 
     const speciesLog = logs.find(l => l.includes('[Bantso:species] Loaded'));
-    expect(speciesLog).toContain('24 regular and 14 legendary species');
+    expect(speciesLog).toContain('30 regular and 14 legendary species');
   });
 
   test('renders Ronny Hamudi as a Ground-type wild Pokémon with 380 HP', async ({ page }) => {
@@ -266,7 +266,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     expect(await page.evaluate(() => Game.stones.thunder)).toBe(0);
   });
 
-  test('offers all five Eevee branches and spends only the chosen stone', async ({ page }) => {
+  test('offers all eight Eevee branches and spends only the chosen stone', async ({ page }) => {
     await page.goto('/');
     await waitForGameReady(page);
     await page.evaluate(() => {
@@ -277,13 +277,18 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     await page.locator('#team-access-btn').click();
 
     const eevee = page.locator('.team-card').filter({ has: page.getByText('Eevee', { exact: true }) });
-    await expect(eevee.locator('.evolve-btn')).toHaveText([
+    await eevee.getByRole('button', { name: 'Evolve Eevee', exact: true }).click();
+    const choices = page.getByRole('dialog', { name: 'Evolve Eevee', exact: true });
+    await expect(choices).toBeVisible();
+    await expect(choices.locator('.evolve-btn')).toHaveText([
       /Vaporeon.*Water Stone/s, /Jolteon.*Thunder Stone/s, /Flareon.*Fire Stone/s,
       /Leafeon.*Leaf Stone/s, /Glaceon.*Ice Stone/s,
+      /Espeon.*No stone needed/s, /Umbreon.*No stone needed/s, /Sylveon.*No stone needed/s,
     ]);
-    await expect(eevee.getByRole('button', { name: /Leafeon/ })).toBeDisabled();
-    await expect(eevee.locator('.missing-stone')).toContainText(['Thunder Stone', 'Fire Stone', 'Leaf Stone']);
-    await eevee.getByRole('button', { name: /Glaceon/ }).click();
+    await expect(choices.getByRole('button', { name: /Leafeon/ })).toBeDisabled();
+    await expect(choices.locator('.missing-stone')).toContainText(['Thunder Stone', 'Fire Stone', 'Leaf Stone']);
+    await choices.getByRole('button', { name: /Glaceon/ }).click();
+    await expect(choices).not.toBeVisible();
     await expect(page.getByText('Glaceon', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => Game.stones)).toEqual({ water: 1, ice: 1 });
 
@@ -506,7 +511,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
         encounter: encounter.id,
         meltanEvolution: getEvolution('meltan').id,
         nullEvolution: getEvolution('type-null').id,
-        kubfuEvolution: getEvolution('kubfu').id,
+        kubfuEvolution: getEvolution('kubfu', 'none').id,
       };
     });
 
@@ -701,7 +706,7 @@ test.describe('Pokémon Bantso — End-to-End', () => {
       };
     });
     expect(map).toEqual({
-      types: ['fire', 'ice', 'leaf', 'moon', 'shiny', 'thunder', 'water'],
+      types: ['dawn', 'fire', 'ice', 'leaf', 'moon', 'shiny', 'sun', 'thunder', 'water'],
       stormOverTrees: true,
       riverSpansMap: true,
       riverConnected: true,
@@ -1069,4 +1074,88 @@ test.describe('Pokémon Bantso — End-to-End', () => {
     );
     expect(realErrors).toHaveLength(0);
   });
+});
+
+test('branch choices preserve family order, types, resources, and saved forms', async ({ page }) => {
+  await page.goto('/');
+  await waitForGameReady(page);
+  const graph = await page.evaluate(() => ({
+    missing: Object.values(EVOLUTION_MAP).flatMap(Object.values)
+      .filter(id => !ALL_SPECIES.some(s => s.id === id)),
+    ambiguous: ['eevee', 'slowpoke', 'kubfu'].map(id => getEvolution(id)),
+    starter: getEvolutionPaths('charmeleon'),
+    slowking: getEvolutionPaths('slowking'),
+  }));
+  expect(graph.missing).toEqual([]);
+  expect(graph.ambiguous).toEqual([null, null, null]);
+  expect(graph.starter).toEqual([['charmander', 'charmeleon', 'charizard']]);
+  expect(graph.slowking).toEqual([['slowpoke', 'slowbro'], ['slowpoke', 'slowking']]);
+  await page.evaluate(() => {
+    for (const speciesId of ['eevee', 'slowpoke', 'kubfu']) {
+      addPokemonToCollection({ speciesId, name: getSpecies(speciesId).name });
+    }
+    Game.stones.water = 2;
+  });
+  await page.locator('#team-access-btn').click();
+  await page.getByRole('button', { name: 'Evolve Eevee', exact: true }).click();
+  await page.getByRole('button', { name: 'Evolve into Sylveon', exact: true }).click();
+  await page.getByRole('button', { name: 'Evolve Slowpoke', exact: true }).click();
+  await page.getByRole('button', { name: 'Evolve into Slowking', exact: true }).click();
+  await page.getByRole('button', { name: 'Evolve Kubfu', exact: true }).click();
+  await page.getByRole('button', { name: 'Evolve into Urshifu (Rapid Strike)', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => Game.busy)).toBe(false);
+  const state = await page.evaluate(() => ({
+    forms: Game.collection.slice(1).map(p => p.speciesId),
+    types: getSpecies('urshifu-rapid-strike').types,
+    stones: Game.stones,
+  }));
+  expect(state).toEqual({ forms: ['sylveon', 'slowking', 'urshifu-rapid-strike'],
+    types: ['Fighting', 'Water'], stones: { water: 2 } });
+  await page.evaluate(() => showLore('slowking'));
+  await expect(page.locator('#lore-evolutions')).toContainText('Slowpoke → Slowbro');
+  await expect(page.locator('#lore-evolutions')).toContainText('Slowpoke → Slowking');
+  await page.reload();
+  await waitForGameReady(page);
+  expect(await page.evaluate(() => Game.collection
+    .filter(p => ['eevee', 'slowpoke', 'kubfu'].includes(p.baseSpeciesId))
+    .map(p => p.speciesId).sort())).toEqual([...state.forms].sort());
+});
+
+test('branch dialog cancels safely, traps focus, and defers Hard Mode release until selection', async ({ page }) => {
+  await page.goto('/');
+  await waitForGameReady(page);
+  await page.evaluate(() => {
+    Game.hardMode = true;
+    addPokemonToCollection({ speciesId: 'eevee', name: 'Eevee' });
+    addPokemonToCollection({ speciesId: 'squirtle', name: 'Squirtle' });
+    Game.stones.water = 1;
+  });
+  await page.locator('#team-access-btn').click();
+  const opener = page.getByRole('button', { name: 'Evolve Eevee', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Evolve Eevee', exact: true });
+  await opener.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Evolve Eevee' })).toBeFocused();
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.querySelector('#evolution-dialog').contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  expect(await page.evaluate(() => ({ species: Game.collection[1].speciesId,
+    pending: Game.pendingEvolution, count: Game.collection.length, water: Game.stones.water })))
+    .toEqual({ species: 'eevee', pending: null, count: 3, water: 1 });
+  await opener.click();
+  await dialog.getByRole('button', { name: 'Evolve into Vaporeon', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator('#team-mode-message')).toContainText('Choose another Pokémon');
+  expect(await page.evaluate(() => Game.collection[1].speciesId)).toBe('eevee');
+  expect(await page.evaluate(() => Game.stones.water)).toBe(1);
+  await page.locator('.team-card').filter({ has: page.getByText('Squirtle', { exact: true }) })
+    .getByRole('button', { name: /RELEASE/ }).click();
+  await expect(page.getByText('Vaporeon', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => Game.collection.length)).toBe(2);
+  expect(await page.evaluate(() => Game.stones.water)).toBe(0);
 });

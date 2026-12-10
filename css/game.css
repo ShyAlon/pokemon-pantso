@@ -1383,3 +1383,49 @@ body {
 .menu-time p { font-size: 11px; color: #c1d1b8; margin-top: 7px; line-height: 1.4; }
 .menu-time :focus-visible { outline: 2px solid #ffe3a2; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { #menu-dropdown { animation: none; } }
+
+#lore-evolutions {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+#lore-evolutions ul { margin: 6px 0 0; padding-left: 20px; }
+#lore-evolutions li { margin-bottom: 6px; }
+#lore-evolutions strong { color: #ffe278; }
+
+#evolution-dialog {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 3px solid #ffe36d;
+  border-radius: 20px;
+  background: #24243d;
+  color: #fff;
+}
+#evolution-dialog::backdrop { background: #0b0b18c9; }
+#evolution-dialog h2 { font-size: 24px; margin-bottom: 8px; }
+#evolution-dialog p { line-height: 1.5; margin-bottom: 16px; }
+#evolution-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#evolution-dialog .evolve-btn, #evolution-dialog .evolution-cancel {
+  min-height: 64px;
+  padding: 12px;
+  border: 2px solid #ffe36d;
+  border-radius: 12px;
+  background: #6334af;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#evolution-dialog .evolution-option { display: flex; flex-direction: column; }
+#evolution-dialog .evolve-btn { flex: 1; }
+#evolution-dialog .evolve-btn small { display: block; margin-top: 8px; font-size: 12px; }
+#evolution-dialog .branch-emoji { display: block; font-size: 30px; margin-bottom: 6px; }
+#evolution-dialog .type-badges { margin-top: 6px; flex-wrap: wrap; }
+#evolution-dialog button:disabled { background: #34324e; border-color: #ffffff40; cursor: default; color: #c4c4cf; }
+#evolution-dialog button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#evolution-dialog .evolution-cancel { width: 100%; margin-top: 16px; background: #41415c; }

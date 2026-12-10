@@ -495,3 +495,51 @@ Open the menu to set the game clock to any hour and minute using **Game time →
 Set time**. The sky updates immediately, the chosen time is saved, and the clock
 continues at its normal rate. The dropdown stays above the map and scrolls on
 short screens.
+
+### Evolution paths
+
+Evolution stage order and branch targets follow the [official Pokédex](https://www.pokemon.com/us/pokedex/)
+for the roster included in Bantso. The trainer guide shows complete paths from the
+family root and highlights the current form. Branching team cards open an evolution selection dialog with each direct next
+step, its types, and any stone cost. Cancel or Escape leaves progress unchanged; a branching species never chooses a default when no path is supplied.
+
+- Eevee has all eight branches: Vaporeon, Jolteon, Flareon, Leafeon, Glaceon,
+  Espeon, Umbreon, and Sylveon ([official family](https://sg.portal-pokemon.com/pokedex/0133/)).
+- Slowpoke branches directly into Slowbro or Slowking; Slowking is not a later
+  stage of Slowbro ([official family](https://sg.portal-pokemon.com/pokedex/79/)).
+- Kubfu offers Urshifu's Single Strike (Fighting/Dark) and Rapid Strike
+  (Fighting/Water) styles as alternative final forms sharing Pokédex #892
+  ([official forms](https://swordshield.pokemon.com/en-au/expansionpass/pokemon/urshifu/)).
+  Existing `urshifu` saves retain Single Strike; Rapid Strike has its own form ID.
+
+Bantso keeps its existing simplified evolution rules and custom battle stats.
+Level, friendship, time, trade, held-item, move, and training requirements are
+simplified into immediate choices. Only listed stones are consumed. For example,
+Espeon and Umbreon do not require a clock change here, Sylveon does not require
+learning a Fairy move, and Slowking does not require trading with a King's Rock.
+Hard Mode still requires releasing a teammate. Regional forms, Mega Evolutions,
+and missing earlier stages are outside this roster. Ronny Hamudi → King Ronny
+remains a custom family, separate from official Pokémon.
+
+### Six more branching families
+
+Six new wild starters and 18 evolved species bring the regular wild roster to 30.
+All use the existing branch selection dialog, trainer guide, battle types, sprites,
+and saved collection. Final forms are obtained by evolving their starter.
+
+| Wild starter | Regions | Evolution paths |
+| --- | --- | --- |
+| Oddish | Kanto, Johto | Gloom → Vileplume (Leaf Stone) or Bellossom (Sun Stone) |
+| Poliwag | Kanto, Johto | Poliwhirl → Poliwrath (Water Stone) or Politoed |
+| Tyrogue | Johto | Hitmonlee, Hitmonchan, or Hitmontop |
+| Ralts | Hoenn, Sinnoh, Kalos | Kirlia → Gardevoir or Gallade (Dawn Stone) |
+| Snorunt | Hoenn, Sinnoh, Galar | Glalie or Froslass (Dawn Stone) |
+| Applin | Galar, Paldea | Flapple, Appletun, or Dipplin → Hydrapple |
+
+Sun Stones spawn on fire terrain and Dawn Stones on river terrain, joining the
+existing one-stone-at-a-time rotation in every region. Older saves can collect
+these stones immediately; no save reset is required.
+
+As with the existing roster, only listed stones cost items. Tyrogue's Attack/Defense
+comparison, Gallade/Froslass gender restrictions, special apples, trade requirements,
+and Hydrapple's move requirement are simplified into explicit choices.

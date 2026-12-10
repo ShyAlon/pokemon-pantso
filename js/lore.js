@@ -44,6 +44,12 @@ function showLore(speciesId) {
   $('#lore-emoji').textContent = species.emoji;
   $('#lore-name').textContent = species.name;
   $('#lore-text').textContent = species.lore;
+  const paths = getEvolutionPaths(speciesId);
+  $('#lore-evolutions').innerHTML = '<strong>Evolution paths</strong>' +
+    (paths.length === 1 && paths[0].length === 1 ? '<p>No further evolution</p>' :
+      '<ul>' + paths.map(path => '<li>' + path.map(id =>
+        id === speciesId ? `<strong>${getSpecies(id).name}</strong>` : getSpecies(id).name
+      ).join(' → ') + '</li>').join('') + '</ul>');
   const matchups = getLoreMatchups(speciesId);
   $('#lore-prey').textContent = formatLoreExamples(matchups.prey);
   $('#lore-predators').textContent = formatLoreExamples(matchups.predators);

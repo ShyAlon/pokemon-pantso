@@ -89,6 +89,12 @@ const SPECIES = [
   { id:'azurill',    name:'Azurill',    types:['Normal','Fairy'],       dex:298, color:'#69B9E8', emoji:'🫧', baseHp:90,  baseDmg:20, lore:'Bounces on its big, rubbery tail and uses it as a float in water.' },
   { id:'togepi',     name:'Togepi',     types:['Fairy'],                dex:175, color:'#FFF0C2', emoji:'🥚', baseHp:95,  baseDmg:20, lore:'Its eggshell holds the happiness it gathers from those around it.' },
   { id:'carbink',    name:'Carbink',    types:['Rock','Fairy'],         dex:703, color:'#92BFD6', emoji:'💎', baseHp:120, baseDmg:22, lore:'Born deep underground, it sparkles with jewels embedded in its body.' },
+  { id:'oddish', name:'Oddish', types:['Grass','Poison'], dex:43, color:'#5471A8', emoji:'🌱', baseHp:95, baseDmg:22, lore:'It rests in the soil by day and wanders under the moonlight.' },
+  { id:'poliwag', name:'Poliwag', types:['Water'], dex:60, color:'#6293CD', emoji:'🌀', baseHp:95, baseDmg:23, lore:'Its round belly has a spiral pattern. Its tail helps it swim.' },
+  { id:'tyrogue', name:'Tyrogue', types:['Fighting'], dex:236, color:'#B6A2B7', emoji:'🥊', baseHp:90, baseDmg:24, lore:'This little fighter practices every day to find its favorite fighting style.' },
+  { id:'ralts', name:'Ralts', types:['Psychic','Fairy'], dex:280, color:'#8BB59A', emoji:'💚', baseHp:85, baseDmg:25, lore:'The horns on its head sense the feelings of people and Pokémon.' },
+  { id:'snorunt', name:'Snorunt', types:['Ice'], dex:361, color:'#E5C66E', emoji:'🥶', baseHp:95, baseDmg:23, lore:'It gathers with friends in snowy places and eats snow and ice.' },
+  { id:'applin', name:'Applin', types:['Grass','Dragon'], dex:840, color:'#9BB357', emoji:'🍎', baseHp:95, baseDmg:22, lore:'A tiny Pokémon shelters inside an apple and eats its sweet flesh.' },
   { id:'forretress', name:'Forretress', types:['Bug','Steel'],          dex:205, color:'#A894B8', emoji:'🛡️', baseHp:125, baseDmg:24, lore:'Its sturdy steel shell protects its body. It clings to trees and surprises foes.' },
 ];
 
@@ -112,6 +118,29 @@ const LEGENDARY_SPECIES = [
 
 // Evolved forms are available to the player's collection but not the wild pool.
 const EVOLVED_SPECIES = [
+  { id:'gloom', name:'Gloom', types:['Grass','Poison'], dex:44, color:'#6679AD', emoji:'🌺', baseHp:115, baseDmg:27, lore:'The flower on its head gives off a powerful smell.' },
+  { id:'vileplume', name:'Vileplume', types:['Grass','Poison'], dex:45, color:'#CC6876', emoji:'🌺', baseHp:135, baseDmg:32, lore:'Its giant flower scatters clouds of pollen when it moves.' },
+  { id:'bellossom', name:'Bellossom', types:['Grass'], dex:182, color:'#77B568', emoji:'🌼', baseHp:135, baseDmg:32, lore:'It dances in warm sunlight, making its flower petals shine.' },
+  { id:'poliwhirl', name:'Poliwhirl', types:['Water'], dex:61, color:'#6293CD', emoji:'🌀', baseHp:115, baseDmg:27, lore:'It can live on land but prefers swimming in cool water.' },
+  { id:'poliwrath', name:'Poliwrath', types:['Water','Fighting'], dex:62, color:'#4C76B5', emoji:'🥊', baseHp:140, baseDmg:32, lore:'Its strong arms and legs make it a tireless swimmer.' },
+  { id:'politoed', name:'Politoed', types:['Water'], dex:186, color:'#87B652', emoji:'🐸', baseHp:140, baseDmg:32, lore:'Its cheerful croaking brings Poliwag and Poliwhirl together.' },
+  { id:'hitmonlee', name:'Hitmonlee', types:['Fighting'], dex:106, color:'#B4936B', emoji:'🦵', baseHp:115, baseDmg:32, lore:'Its springy legs stretch to deliver long-reaching kicks.' },
+  { id:'hitmonchan', name:'Hitmonchan', types:['Fighting'], dex:107, color:'#BA9C7D', emoji:'🥊', baseHp:115, baseDmg:32, lore:'It throws quick punches with the spirit of a champion boxer.' },
+  { id:'hitmontop', name:'Hitmontop', types:['Fighting'], dex:237, color:'#8EABC4', emoji:'🌀', baseHp:115, baseDmg:32, lore:'It spins on its head and balances while delivering kicks.' },
+  { id:'kirlia', name:'Kirlia', types:['Psychic','Fairy'], dex:281, color:'#8BB59A', emoji:'💃', baseHp:105, baseDmg:29, lore:'Happy feelings give it the energy to dance and use psychic powers.' },
+  { id:'gardevoir', name:'Gardevoir', types:['Psychic','Fairy'], dex:282, color:'#87BCA3', emoji:'💚', baseHp:125, baseDmg:34, lore:'Its psychic powers help it protect a trainer it trusts.' },
+  { id:'gallade', name:'Gallade', types:['Psychic','Fighting'], dex:475, color:'#75A887', emoji:'⚔️', baseHp:125, baseDmg:34, lore:'It uses the blades on its elbows to protect others.' },
+  { id:'glalie', name:'Glalie', types:['Ice'], dex:362, color:'#B4D1DE', emoji:'🧊', baseHp:125, baseDmg:31, lore:'A hard shell of ice covers its round body.' },
+  { id:'froslass', name:'Froslass', types:['Ice','Ghost'], dex:478, color:'#C0D9E8', emoji:'👻', baseHp:125, baseDmg:31, lore:'It glides quietly through snowy mountains on icy winds.' },
+  { id:'flapple', name:'Flapple', types:['Grass','Dragon'], dex:841, color:'#A8BC60', emoji:'🍏', baseHp:120, baseDmg:31, lore:'It uses pieces of apple peel as wings to glide through the air.' },
+  { id:'appletun', name:'Appletun', types:['Grass','Dragon'], dex:842, color:'#94AE64', emoji:'🥧', baseHp:140, baseDmg:29, lore:'Its sweet apple body gives off a scent that attracts Bug Pokémon.' },
+  { id:'dipplin', name:'Dipplin', types:['Grass','Dragon'], dex:1011, color:'#BE6C55', emoji:'🍯', baseHp:115, baseDmg:27, lore:'Two little Pokémon share an apple coated in sticky syrup.' },
+  { id:'hydrapple', name:'Hydrapple', types:['Grass','Dragon'], dex:1019, color:'#AE6954', emoji:'🐉', baseHp:140, baseDmg:33, lore:'Seven small dragonlike Pokémon live together in an apple made of syrup.' },
+  { id:'espeon', name:'Espeon', types:['Psychic'], dex:196, color:'#BD91C9', emoji:'🔮', baseHp:110, baseDmg:34, lore:'It senses tiny changes in the air with its fine fur.' },
+  { id:'umbreon', name:'Umbreon', types:['Dark'], dex:197, color:'#454454', emoji:'🌙', baseHp:140, baseDmg:28, lore:'The rings on its body glow in the moonlight.' },
+  { id:'sylveon', name:'Sylveon', types:['Fairy'], dex:700, color:'#E9A4C6', emoji:'🎀', baseHp:130, baseDmg:31, lore:'Its ribbonlike feelers send out a soothing aura.' },
+  { id:'slowking', name:'Slowking', types:['Water','Psychic'], dex:199, color:'#D98FAB', emoji:'👑', baseHp:140, baseDmg:25, lore:'The Shellder on its head awakened remarkable intelligence.' },
+  { id:'urshifu-rapid-strike', name:'Urshifu (Rapid Strike)', types:['Fighting','Water'], dex:892, sprite:SPRITE_BASE + '10191.png', color:'#547A9A', emoji:'🌊', baseHp:155, baseDmg:43, legendary:true, lore:'Its flowing martial arts deliver a rapid series of strikes.' },
   { id:'vaporeon', name:'Vaporeon', types:['Water'], dex:134, color:'#559DD9', emoji:'💧', baseHp:140, baseDmg:28, lore:'Its body blends into the water when it swims.' },
   { id:'jolteon', name:'Jolteon', types:['Electric'], dex:135, color:'#EAC344', emoji:'⚡', baseHp:105, baseDmg:33, lore:'Its spiky fur crackles with electricity.' },
   { id:'flareon', name:'Flareon', types:['Fire'], dex:136, color:'#E87C42', emoji:'🔥', baseHp:115, baseDmg:32, lore:'It stores heat inside its body to breathe fire.' },
@@ -151,7 +180,7 @@ const EVOLVED_SPECIES = [
   { id:'gengar',     name:'Gengar',     types:['Ghost','Poison'],    dex:94,  color:'#51406F', emoji:'👻', baseHp:115, baseDmg:36, lore:'It hides in shadows with a wide and mischievous grin.' },
   { id:'silvally',   name:'Silvally',   types:['Normal'],            dex:773, color:'#C5C8C3', emoji:'🛡️', baseHp:155, baseDmg:40, legendary:true, lore:'Trust broke its control mask and awakened its true power.' },
   { id:'melmetal',   name:'Melmetal',   types:['Steel'],             dex:809, color:'#9EA8AE', emoji:'⚙️', baseHp:165, baseDmg:42, legendary:true, lore:'Its liquid-metal body can deliver extraordinarily heavy punches.' },
-  { id:'urshifu',    name:'Urshifu',    types:['Fighting','Dark'],  dex:892, color:'#4F5660', emoji:'🥋', baseHp:155, baseDmg:43, legendary:true, lore:'Years of training turned its movements into powerful martial arts.' },
+  { id:'urshifu',    name:'Urshifu (Single Strike)',    types:['Fighting','Dark'],  dex:892, color:'#4F5660', emoji:'🥋', baseHp:155, baseDmg:43, legendary:true, lore:'Years of training turned its movements into powerful martial arts.' },
 ];
 
 const STONES = {
@@ -161,11 +190,19 @@ const STONES = {
   leaf:    { name: 'Leaf Stone',    icon: '🍃', color: '#a9ec78', terrain: 'trees' },
   ice:     { name: 'Ice Stone',     icon: '❄️', color: '#b0f0ff', terrain: 'iceberg' },
   moon:    { name: 'Moon Stone',    icon: '🌙', color: '#c8c6e3', terrain: 'rocks' },
+  sun:     { name: 'Sun Stone',     icon: '☀️', color: '#ffc56a', terrain: 'fire' },
+  dawn:    { name: 'Dawn Stone',    icon: '🌅', color: '#a8e3dc', terrain: 'river' },
   shiny:   { name: 'Shiny Stone',   icon: '✨', color: '#fff5d1' },
 };
 
 const EVOLUTION_MAP = {
-  eevee: { water: 'vaporeon', thunder: 'jolteon', fire: 'flareon', leaf: 'leafeon', ice: 'glaceon' },
+  oddish: { none: 'gloom' }, gloom: { leaf: 'vileplume', sun: 'bellossom' },
+  poliwag: { none: 'poliwhirl' }, poliwhirl: { water: 'poliwrath', kings: 'politoed' },
+  tyrogue: { kick: 'hitmonlee', punch: 'hitmonchan', spin: 'hitmontop' },
+  ralts: { none: 'kirlia' }, kirlia: { none: 'gardevoir', dawn: 'gallade' },
+  snorunt: { none: 'glalie', dawn: 'froslass' },
+  applin: { tart: 'flapple', sweet: 'appletun', syrup: 'dipplin' }, dipplin: { none: 'hydrapple' },
+  eevee: { water: 'vaporeon', thunder: 'jolteon', fire: 'flareon', leaf: 'leafeon', ice: 'glaceon', psychic: 'espeon', dark: 'umbreon', fairy: 'sylveon' },
   azurill: { none: 'marill' }, marill: { none: 'azumarill' },
   togepi: { none: 'togetic' }, togetic: { shiny: 'togekiss' },
   pikachu: { thunder: 'raichu' }, charmander: { none: 'charmeleon' },
@@ -173,15 +210,51 @@ const EVOLUTION_MAP = {
   jigglypuff: { moon: 'wigglytuff' }, meowth: { none: 'persian' },
   psyduck: { none: 'golduck' }, growlithe: { fire: 'arcanine' },
   abra: { none: 'kadabra' }, machop: { none: 'machoke' }, geodude: { none: 'graveler' },
-  ponyta: { none: 'rapidash' }, slowpoke: { none: 'slowbro' },
+  ponyta: { none: 'rapidash' }, slowpoke: { none: 'slowbro', kings: 'slowking' },
   magnemite: { none: 'magneton' }, doduo: { none: 'dodrio' }, seel: { none: 'dewgong' },
   grimer: { none: 'muk' }, gastly: { none: 'haunter' }, onix: { none: 'steelix' },
   charmeleon: { none: 'charizard' }, ivysaur: { none: 'venusaur' }, wartortle: { none: 'blastoise' },
   kadabra: { none: 'alakazam' }, machoke: { none: 'machamp' }, graveler: { none: 'golem' },
   magneton: { thunder: 'magnezone' }, haunter: { none: 'gengar' },
-  'type-null': { none: 'silvally' }, meltan: { none: 'melmetal' }, kubfu: { none: 'urshifu' },
+  'type-null': { none: 'silvally' }, meltan: { none: 'melmetal' }, kubfu: { none: 'urshifu', rapid: 'urshifu-rapid-strike' },
   'ronny-hamudi': { none: 'king-ronny' },
 };
+
+// Branch keys identify a choice independently of its resource cost. These
+// non-stone routes retain Bantso's simplified, immediate evolution rules.
+const EVOLUTION_CHOICES = {
+  kick: '🦵 Kicking path · No stone needed',
+  punch: '🥊 Punching path · No stone needed',
+  spin: '🌀 Spinning path · No stone needed',
+  tart: '🍏 Tart apple path · No stone needed',
+  sweet: '🥧 Sweet apple path · No stone needed',
+  syrup: '🍯 Syrup apple path · No stone needed',
+  psychic: '☀️ Psychic path · No stone needed',
+  dark: '🌙 Dark path · No stone needed',
+  fairy: '🎀 Fairy path · No stone needed',
+  kings: '👑 King path · No stone needed',
+  rapid: '🌊 Rapid Strike · No stone needed',
+};
+
+// Every path starts at a family root and follows direct edges only. Shared
+// National Dex numbers (Urshifu styles) are separate forms, never extra stages.
+function getEvolutionPaths(speciesId) {
+  let root = speciesId;
+  const ancestors = new Set();
+  while (!ancestors.has(root)) {
+    ancestors.add(root);
+    const parent = Object.keys(EVOLUTION_MAP).find(id => Object.values(EVOLUTION_MAP[id]).includes(root));
+    if (!parent) break;
+    root = parent;
+  }
+  function walk(id, path) {
+    if (path.includes(id)) return [];
+    const next = [...path, id];
+    const children = Object.values(EVOLUTION_MAP[id] || {});
+    return children.length ? children.flatMap(child => walk(child, next)) : [next];
+  }
+  return walk(root, []);
+}
 
 const WILD_SPECIES = [...SPECIES, ...LEGENDARY_SPECIES];
 const ALL_SPECIES = [...WILD_SPECIES, ...EVOLVED_SPECIES];
