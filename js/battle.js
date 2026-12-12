@@ -91,13 +91,14 @@ function startBattle(forcedSpeciesId, ambush) {
   }
 
   console.log('[Bantso:battle] Starting battle with', enemy.name, ambush ? '(AMBUSH!)' : '');
-  Game.battle = { enemy: enemy, turn: ambush ? 'enemy' : 'player', attacksReceived: 0, participants: [Game.activePokemonId] };
+  Game.battle = { captureDamageTaken: 0, captureReferenceHp: Game.getEffectiveStats(Game.getActivePokemon()).maxHp, enemy: enemy, turn: ambush ? 'enemy' : 'player', attacksReceived: 0, participants: [Game.activePokemonId] };
   Game.busy = false;
 
   showScreen('battle');
   $('#btn-catch').style.display = 'flex';
   $('#btn-food').style.display = 'flex';
   renderBattle();
+  if (Game.combatMode === 'action') { startActionCombat(); return true; }
   if (ambush) {
     // Ambush: red flash, enemy attacks first
     $('#battle-msg').textContent = '⚠️ Ambush! ' + enemy.name + '!';
@@ -470,12 +471,21 @@ function addPokemonToCollection(enemy) {
 }
 
 function enemyTurn() {
+  if (Game.combatMode === 'action' && Game.battle && !actionCombat) {
+    Game.busy = false;
+    Game.battle.turn = 'player';
+    startActionCombat();
+    actionCombat.nextEnemy = performance.now();
+    return;
+  }
   if (!Game.battle || Game.battle.enemy.currentHp <= 0) return;
   const activePkmn = Game.getActivePokemon();
   if (!activePkmn) return;
 
   const damage = Game.battle.enemy.damage;
+  const hpBefore = activePkmn.currentHp;
   activePkmn.currentHp = Math.max(0, activePkmn.currentHp - damage);
+  recordCaptureDamage(Game.battle, hpBefore - activePkmn.currentHp);
   console.log('[Bantso:battle] Enemy attacks | damage:', damage, '| player HP left:', activePkmn.currentHp);
 
   Game.audio.play('attack');
@@ -591,6 +601,7 @@ function playerFlee() {
 }
 
 function endBattle(result) {
+  stopActionCombat();
   console.log('[Bantso:battle] endBattle result:', result);
   Game.busy = true;
   completeHardModeFight(Game.battle);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokemon-bantso-v34';
+const CACHE_NAME = 'pokemon-bantso-v41';
 const urlsToCache = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const urlsToCache = [
   'sprites/ronny-hamudi.png',
   'sprites/king-ronny.png',
   'css/game.css',
+  'css/action.css',
   'js/db.js',
   'js/audio.js',
   'js/species.js',
@@ -18,6 +19,10 @@ const urlsToCache = [
   'js/ui.js',
   'js/effects.js',
   'js/battle.js',
+  'js/action.js',
+  'js/action-capture.js',
+  'js/action-physics.js',
+  'js/action-effects.js',
   'js/league.js',
   'js/forest.js',
   'js/team.js',
@@ -56,24 +61,19 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
+// Fetch app code from the server first so local edits and releases are visible.
+// Cached assets remain available when the device is offline.
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        return cachedResponse;
+    fetch(event.request, { cache: 'no-cache' }).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)));
       }
-      return fetch(event.request).then(response => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
-        }
-        const responseToCache = response.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(event.request, responseToCache);
-        });
-        return response;
-      }).catch(() => {
-        return caches.match('./');
-      });
-    })
+      return response;
+    }).catch(() => caches.match(event.request).then(cached => cached || Response.error()))
   );
 });

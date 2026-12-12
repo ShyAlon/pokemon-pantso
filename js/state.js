@@ -31,6 +31,7 @@ const Game = {
   leagueWins: 0,
   leagueBattle: null,
   hardMode: false,
+  combatMode: 'simple',
   pendingEvolution: null,
   stones: {},
 

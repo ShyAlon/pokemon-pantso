@@ -19,6 +19,7 @@ function saveGame(releasedId = null) {
       activePokemonId: Game.activePokemonId,
       leagueUnlocked: Game.leagueUnlocked,
       hardMode: Game.hardMode,
+      combatMode: Game.combatMode,
       region: Game.region,
       gameMinutes: getGameMinutes(),
       stones: Game.stones,
@@ -50,6 +51,7 @@ async function loadGame() {
     Game.activePokemonId = state.activePokemonId || null;
     Game.leagueUnlocked = state.leagueUnlocked || false;
     Game.hardMode = state.hardMode || false;
+    Game.combatMode = state.combatMode === 'action' ? 'action' : 'simple';
   }
 
   if (leagueState) {

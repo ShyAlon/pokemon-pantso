@@ -35,6 +35,7 @@ async function init() {
 
   // Set up all event handlers
   setupEventHandlers();
+  setupActionCombat();
 
   // Render initial screen
   renderForestScreen();
@@ -74,6 +75,7 @@ init().catch(err => {
   Game.audio = new SoundEngine();
   Game.audio.init();
   setupEventHandlers();
+  setupActionCombat();
   renderForestScreen();
   startGameClock();
   updateProgressBar();

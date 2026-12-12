@@ -592,3 +592,49 @@ this stone expansion. Existing non-stone routes retain Bantso’s simplified rul
 The Oval Stone normally involves holding an item and leveling in daytime; here
 it is consumed directly on Happiny. Aegislash uses its Shield Forme artwork and
 Steel/Ghost typing; battle-only stance switching is not simulated.
+
+
+### Action combat
+
+Choose **Menu → Combat → Action Mode** instead of **Simple Mode** before an encounter or during an idle moment in battle. The choice is saved and applies to wild and League battles. Hard Mode rules still apply independently.
+
+- Tap the right side of the arena for a light attack; hold it for 550 ms for a heavy attack.
+- Hold the left third of the arena to block. Heavy attacks break blocks.
+- Swipe right to dash forward with a medium attack; swipe left to evade. Evading has a short cooldown.
+- Attacking and taking damage build energy, capped at 300. Green, yellow, and red specials consume 100, 200, and 300 energy. Each Pokémon uses its available attack types and the existing type chart.
+- Enemy windups announce incoming attacks. Block ordinary attacks or time an evade against heavy and special attacks. Enemies can also block; heavy attacks and specials break through.
+- Keyboard: hold **Left Arrow** to block, tap **Space** for light, hold **Space** for at least 550 ms and release for heavy, **Right Arrow** to dash with a medium attack, and **1–3** for specials. **J/K/H/B** remain aliases for light/medium/heavy/block. Swipe left with touch or mouse to evade.
+- Wild battles retain catching. A failed catch resumes action combat; retreat returns to exploration. Fainted Pokémon are replaced by the next eligible teammate.
+
+Animations use the existing Pokémon sprites with lunges, knockback, shields, and type-themed special projectiles.
+
+
+### iPad compatibility checks
+
+Run `npx playwright install webkit` once, install Google Chrome, then run:
+
+```sh
+npx playwright test --project=ipad-webkit --project=ipad-chrome
+```
+
+These projects check the saved mode choice, native touchscreen taps, captured pointer gestures, specials, type advantages, League encounters, interruption cleanup, and visible 44-pixel controls in portrait (820×1180), landscape (1180×820), and split view (507×744). WebKit uses Playwright's iPad device profile; Chrome runs with the same device emulation. They are automated browser-engine checks, not tests on physical iPad hardware or installed iPad browser apps.
+
+
+Action fighters keep their positions between hits: forward swipes close the gap, back swipes retreat, and the opponent approaches and attacks without waiting for player input. The combat HUD says **ACTION MODE** when this controller is running. On a Mac, use mouse clicks/holds/drags with the same left/right zones, or the keyboard shortcuts above. The service worker now fetches current app files when online and uses its cache offline; an older installed worker may need a reload to activate the update.
+
+
+Action combat physics keeps fighters in their left/right order and constrains their bodies to the arena walls, including after orientation changes. Dashes stop on contact. Landed hits apply knockback with friction; blocks reduce the impulse, while heavy attacks and specials apply stronger impulses. Hit recovery briefly prevents the opponent from immediately walking back through the knockback. Attack effects do not change the collision bodies or move sprites through one another.
+
+
+Combat visuals include breathing stances, a heavy-charge aura, slashes, impact rings and sparks, dash trails and dust, block effects, floating damage numbers, and type-colored special volleys with tier callouts. Reduced-motion preferences suppress trails, sparks, and sprite movement effects.
+
+The action implementation is split between `js/action.js` (combat, input, and rendering), `js/action-physics.js` (bodies and knockback), `js/action-effects.js` (bounded, encounter-owned effects), and `css/action.css`. The loop uses `requestAnimationFrame`; DOM references and collision geometry are cached, with geometry refreshed by `ResizeObserver`. Health and HUD updates run only when their state changes. Particles are capped at 48, and exiting combat cancels its animation frame, animations, hold timer, and resize observer.
+
+
+### Capture after an Action Mode victory
+
+Defeating a wild Pokémon automatically starts a Poké Ball capture attempt. The chance is `95% − 80% × min(1, damage taken / starting Pokémon max HP)`: no damage gives 95%, losing half that HP gives 55%, and losing that much HP or more gives 15%. Only actual incoming HP loss counts, including chip damage through blocks; overkill is excluded. Damage accumulates across teammates and combat-mode changes during the encounter.
+
+The sequence shows the capture chance, an arcing throw, energy absorption, a bounce, three ball shakes, and a capture glow or break-free burst. Throw, absorption, shake, and result sounds use the game's sound engine. Reduced-motion preferences replace large movements with fades. Successful captures join the collection and are saved; an escaped opponent still counts as a battle victory. League opponents are not capturable, and a full Hard Mode team prevents a capture attempt. Restarting or leaving cancels pending capture stages before any Pokémon is awarded.
+
+`js/action-capture.js` owns capture odds, timing, and outcomes; its animations use the shared encounter effects lifecycle.

@@ -9,6 +9,7 @@ function $$(sel) { return document.querySelectorAll(sel); }
 
 function showScreen(name) {
   console.log('[Bantso:ui] showScreen:', name);
+  if (name !== 'battle' && typeof stopActionCombat === 'function') stopActionCombat();
   Game.screen = name;
   $$('.screen').forEach(s => { s.classList.remove('active'); s.classList.remove('fade-in'); });
   const screenEl = $(`#${name}-screen`);

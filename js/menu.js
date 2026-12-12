@@ -118,6 +118,7 @@ async function doRestart() {
   if (Game.busy && Game.screen === 'forest') return;
   closeMenu();
   Game.audio.play('click');
+  stopActionCombat();
   console.log('[Bantso:menu] === RESTARTING GAME ===');
   Game.region = 'Kanto';
   resetGameClock();
@@ -173,6 +174,7 @@ async function doNewGame(hardMode = false) {
   if (Game.busy && Game.screen === 'forest') return;
   closeMenu();
   Game.audio.play('click');
+  stopActionCombat();
   console.log('[Bantso:menu] === NEW GAME (full wipe) ===');
   await clearAllData();
 

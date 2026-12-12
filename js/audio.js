@@ -83,6 +83,9 @@ class SoundEngine {
       case 'encounter': this._encounter(); break;
       case 'attack': this._attack(); break;
       case 'victory': this._victory(); break;
+      case 'captureThrow': this._captureThrow(); break;
+      case 'capturePull': this._capturePull(); break;
+      case 'captureShake': this._captureShake(); break;
       case 'catchFail': this._catchFail(); break;
       case 'catchSuccess': this._catchSuccess(); break;
       case 'click': this._click(); break;
@@ -207,6 +210,21 @@ class SoundEngine {
     this._tone(659, 0.12, 'square', 0.1, 0.24);
     this._tone(880, 0.12, 'square', 0.1, 0.36);
     this._tone(1047, 0.3, 'square', 0.12, 0.48);
+  }
+
+  _captureThrow() {
+    this._noise(0.12, 0.12);
+    this._tone(420, 0.12, 'sine', 0.08);
+    this._tone(880, 0.16, 'sine', 0.08, 0.1);
+  }
+
+  _capturePull() {
+    [880, 660, 440, 220].forEach((frequency, i) => this._tone(frequency, 0.13, 'sine', 0.07, i * .07));
+  }
+
+  _captureShake() {
+    this._tone(160, 0.08, 'triangle', 0.09);
+    this._tone(420, 0.06, 'sine', 0.04, 0.07);
   }
 
   _catchFail() {

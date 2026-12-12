@@ -48,6 +48,7 @@ function startLeagueBattle() {
 
   showScreen('battle');
   renderLeagueBattle();
+  if (Game.combatMode === 'action') { startActionCombat(); return; }
   $('#battle-msg').textContent = enemy.name + ' challenges you!';
   flashScreen(300);
   Game.audio.play('encounter');
@@ -198,6 +199,7 @@ function leagueSwap(pokemonId) {
 }
 
 function endLeagueBattle(result) {
+  stopActionCombat();
   console.log('[Bantso:league] endLeagueBattle result:', result);
   Game.busy = true;
   completeHardModeFight(Game.leagueBattle);
