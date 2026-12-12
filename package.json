@@ -2,6 +2,7 @@
   "name": "pokemon-bantso-tests",
   "private": true,
   "scripts": {
+    "pretest": "node scripts/check-assets.cjs",
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:debug": "npx playwright test --debug"

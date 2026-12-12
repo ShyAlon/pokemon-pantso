@@ -1,0 +1,67 @@
+/* Action combat uses the encounter's existing Pokémon and health display. */
+#combat-mode { max-width: 145px; padding: 8px; border-radius: 8px; background: #242943; color: white; }
+#action-controls { padding: 8px 16px; text-align: center; background: #10182b; }
+#action-controls[hidden] { display: none; }
+.action-mode #battle-actions { display: none; }
+.action-mode #battle-arena { touch-action: none; background: radial-gradient(ellipse at 50% 100%, #718475, #26364b 60%, #111c30); overflow: hidden; }
+.action-mode #battle-arena::after { content: 'HOLD TO BLOCK'; position: absolute; left: 8px; top: 45%; font-size: 10px; color: #b6d6e5; pointer-events: none; }
+.action-mode.blocking #ally-sprite { filter: drop-shadow(0 0 15px #7dd3fc); outline: 3px solid #7dd3fcaa; border-radius: 50%; }
+#action-energy { display: flex; gap: 4px; height: 14px; margin-bottom: 6px; }
+#action-energy i { flex: 1; background: linear-gradient(to right, #4ade80 var(--fill,0%), #293346 var(--fill,0%)); border-radius: 3px; }
+#action-energy i:nth-child(2) { background: linear-gradient(to right, #facc15 var(--fill,0%), #293346 var(--fill,0%)); }
+#action-energy i:nth-child(3) { background: linear-gradient(to right, #f87171 var(--fill,0%), #293346 var(--fill,0%)); }
+#action-controls button { min-height: 44px; border: 1px solid #718096; border-radius: 10px; padding: 8px 14px; background: #293346; color: white; font-weight: 800; cursor: pointer; }
+.special-row { display: flex; gap: 8px; margin: 8px 0; }
+.special-row button { flex: 1; }
+.special-row button:nth-child(1) { background: #167744 !important; }
+.special-row button:nth-child(2) { background: #896300 !important; }
+.special-row button:nth-child(3) { background: #ad3037 !important; }
+#action-controls button:disabled { opacity: .35; cursor: default; }
+#action-status { font-size: 12px; color: #a5dffb; }
+.action-help { font-size: 11px; line-height: 1.6; color: #bcc9df; margin-bottom: 6px; }
+.action-mode .battler { width: 42%; height: 100%; padding-top: 20px; }
+.action-mode .pokemon-sprite { position: absolute; bottom: 14%; transition: translate .08s linear; will-change: transform, translate; width: clamp(105px, 22vw, 200px); height: clamp(105px, 22vw, 200px); min-width: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
+.action-mode .pokemon-rendered-image { width: 100%; height: 100%; filter: drop-shadow(0 14px 5px #0008); pointer-events: none; }
+.action-mode .info-icon { top: 4px; right: 0; }
+.action-mode .battle-ground { height: 25%; background: linear-gradient(#768e7d, #33413a); }
+.action-mode.enemy-blocking #enemy-sprite { filter: drop-shadow(0 0 12px #7dd3fc); outline: 2px solid #7dd3fc88; }
+@media (max-height: 550px) { .action-help { display: none; } #action-controls { padding: 4px 12px; } .special-row { margin: 3px 0; } .action-mode .pokemon-sprite { bottom: 4%; width: 100px; height: 100px; } }
+
+/* Keep controls inside iPad's visible viewport and suppress native hold menus. */
+#game { height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.action-mode #battle-arena { -webkit-touch-callout: none; }
+.action-mode #battle-arena img { -webkit-user-drag: none; }
+
+
+/* Combat effects sit above fighters without changing their collision geometry. */
+#action-vfx { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; contain: layout paint; }
+.action-fx { position: absolute; display: block; pointer-events: none; color: var(--fx-color); }
+.action-fx-ring, .action-fx-shield { width: 72px; height: 72px; border: 3px solid currentColor; border-radius: 50%; box-shadow: 0 0 16px currentColor, inset 0 0 12px currentColor; }
+.action-fx-shield { border-width: 5px; border-radius: 35% 35% 50% 50%; }
+.action-fx-spark { width: 15px; height: 3px; background: currentColor; border-radius: 50%; box-shadow: 0 0 7px currentColor; }
+.action-fx-slash { width: 100px; height: 80px; border-top: 5px solid currentColor; border-right: 2px solid currentColor; border-radius: 50%; filter: drop-shadow(0 0 8px currentColor); }
+.action-fx-projectile { font-size: 38px; text-shadow: 0 0 16px currentColor; }
+.action-fx-trail { width: 60px; height: 2px; border-radius: 50%; background: linear-gradient(90deg, transparent, currentColor); }
+.action-fx-dust { width: 40px; height: 14px; background: radial-gradient(ellipse, currentColor, transparent 70%); }
+.action-fx-damage { font: 900 22px/1 system-ui; white-space: nowrap; text-shadow: 0 2px 3px #000; }
+.action-fx-callout { font: 900 clamp(14px, 2.5vw, 24px)/1.2 system-ui; text-align: center; letter-spacing: .06em; white-space: nowrap; text-shadow: 0 3px 6px #000; }
+.action-fx-special-wash { width: 100%; height: 100%; background: radial-gradient(ellipse at 50% 75%, transparent 20%, var(--fx-color)); }
+.action-mode .pokemon-rendered-image { animation: action-breathe 1.9s ease-in-out infinite alternate; }
+.action-mode .pokemon-sprite::before { content: ''; position: absolute; inset: 5%; border-radius: 50%; pointer-events: none; opacity: 0; }
+.action-mode.charging #ally-sprite::before { border: 3px solid #ffdb70; box-shadow: 0 0 22px #facc15, inset 0 0 20px #facc1580; animation: action-charge .55s ease-out forwards; }
+.action-mode.enemy-windup #enemy-sprite::before { border: 2px solid #fb7185; box-shadow: 0 0 16px #fb7185; opacity: .6; }
+.special-row button:not(:disabled) { box-shadow: 0 0 12px #ffffff28; border-color: #ffffffa0 !important; }
+@keyframes action-breathe { from { transform: translateY(0) scaleY(.98); } to { transform: translateY(-4px) scaleY(1.02); } }
+@keyframes action-charge { from { opacity: .1; transform: scale(.45); } to { opacity: .85; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .action-mode .pokemon-sprite { transition: none; will-change: auto; }
+  .action-mode .pokemon-rendered-image, .action-mode.charging #ally-sprite::before { animation: none; }
+  .action-mode.charging #ally-sprite::before { opacity: .7; }
+}
+
+.action-capture-banner { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 10px 18px; text-align: center; border: 1px solid #ffffff60; border-radius: 16px; background: #10182be8; color: #fff3c3; font-size: clamp(14px, 2vw, 22px); font-weight: 900; box-shadow: 0 5px 20px #0005; }
+.action-capture-ball { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 3px solid #182133; border-radius: 50%; background: linear-gradient(#f64e5e 0 43%, #182133 43% 55%, #f3f8ff 55%); box-shadow: inset -5px -4px 7px #0004, inset 4px 3px 4px #fff6, 0 0 22px #fb718555; }
+.action-capture-ball::after { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; background: #fff; border: 5px solid #182133; border-radius: 50%; }
+.action-capture-ball.captured { box-shadow: 0 0 14px #a7f3d0, 0 0 45px #4ade80; }
+.action-capture-ball.captured::after { background: #4ade80; }
+.action-capture-ball.escaped { opacity: 0; }
