@@ -17,7 +17,7 @@ test('native touch taps attack, release block, and launch each special', async (
   page.on('pageerror', error => errors.push(error.message));
   const box = await page.locator('#battle-arena').boundingBox();
   await page.touchscreen.tap(box.x + box.width * .7, box.y + box.height * .5);
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   await page.touchscreen.tap(box.x + box.width * .15, box.y + box.height * .5);
   expect(await page.evaluate(() => actionCombat.block)).toBeFalsy();
   expect(await page.evaluate(() => actionCombat.pointer)).toBeNull();
@@ -33,12 +33,12 @@ test('captured gestures support heavy, dash, evade, and cancellation', async ({ 
   const box = await page.locator('#battle-arena').boundingBox();
   const x = box.x + box.width * .65, y = box.y + box.height * .55;
   await page.mouse.move(x, y); await page.mouse.down();
-  await expect.poll(() => page.evaluate(() => actionCombat.energy)).toBe(34);
+  await expect.poll(() => page.evaluate(() => actionCombat.energy)).toBe(42);
   await page.mouse.up();
   await page.evaluate(() => { actionCombat.ready = 0; });
   await page.mouse.move(x - 70, y); await page.mouse.down();
   await page.mouse.move(x, y); await page.mouse.up();
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(56);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(70);
   await page.evaluate(() => { actionCombat.ready = 0; });
   await page.mouse.move(x, y); await page.mouse.down();
   await page.mouse.move(x - 70, y); await page.mouse.up();

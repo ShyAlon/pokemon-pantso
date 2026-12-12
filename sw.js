@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokemon-bantso-v41';
+const CACHE_NAME = 'pokemon-bantso-v42';
 const urlsToCache = [
   './',
   'index.html',
@@ -7,6 +7,15 @@ const urlsToCache = [
   'trainer.svg',
   'sprites/ronny-hamudi.png',
   'sprites/king-ronny.png',
+  'sprites/backdrops/kanto.svg',
+  'sprites/backdrops/johto.svg',
+  'sprites/backdrops/hoenn.svg',
+  'sprites/backdrops/sinnoh.svg',
+  'sprites/backdrops/unova.svg',
+  'sprites/backdrops/kalos.svg',
+  'sprites/backdrops/alola.svg',
+  'sprites/backdrops/galar.svg',
+  'sprites/backdrops/paldea.svg',
   'css/game.css',
   'css/action.css',
   'js/db.js',

@@ -36,14 +36,14 @@ test('pointer gestures distinguish light, heavy, medium, and block', async ({ pa
   const box = await page.locator('#battle-arena').boundingBox();
   const x = box.x + box.width * .7, y = box.y + box.height * .5;
   await page.mouse.click(x, y);
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   await page.waitForTimeout(300);
   await page.mouse.move(x, y); await page.mouse.down();
   await page.waitForTimeout(650); await page.mouse.up();
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(56);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(70);
   await page.waitForTimeout(900);
   await page.mouse.move(x - 60, y); await page.mouse.down(); await page.mouse.move(x, y); await page.mouse.up();
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(78);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(98);
   await page.mouse.move(box.x + 20, y); await page.mouse.down();
   expect(await page.evaluate(() => actionCombat.block)).toBeTruthy();
   await page.mouse.up();
@@ -55,6 +55,7 @@ test('type advantages, enemy attacks, and League encounters use action combat', 
   await page.waitForFunction(() => typeof Game !== 'undefined' && Game.db && Game.collection.length);
   const damage = await page.evaluate(() => {
     Game.combatMode = 'action'; startBattle('squirtle');
+    Game.opponentBlockChance = 0;
     Game.battle.enemy.currentHp = Game.battle.enemy.maxHp = 5000;
     actionAttack('light');
     const strong = 5000 - Game.battle.enemy.currentHp;
@@ -164,7 +165,8 @@ test('landed hits apply frictional knockback, blocks reduce it, and heavy hits p
     a.battle.enemy.currentHp = a.battle.enemy.maxHp = 10000;
     const hit = (kind, blocked) => {
       a.playerX = .25; a.enemyX = .6; a.playerVelocity = a.enemyVelocity = 0;
-      a.enemyBlocking = blocked; a.ready = 0;
+      Game.opponentBlockChance = blocked ? 100 : 0;
+      a.enemyStunUntil = 0; a.ready = 0;
       actionAttack(kind);
       const velocity = a.enemyVelocity, start = a.enemyX;
       for (let i = 0; i < 10; i++) stepActionPhysics(.016);
@@ -437,16 +439,16 @@ test('Mac keyboard holds Left to block and Right dashes without key-repeat attac
 test('Mac keyboard taps Space for light and charges heavy until Space is released', async ({ page }) => {
   await startKeyboardEncounter(page);
   await page.keyboard.press('Space');
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   await expect(page.locator('#battle-msg')).toContainText('light');
   await page.waitForTimeout(300);
   await page.keyboard.down('Space');
   await page.keyboard.down('Space'); // Browser-generated repeat must not restart charging.
   await page.waitForTimeout(650);
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   await expect(page.locator('#battle-screen')).toHaveClass(/charging/);
   await page.keyboard.up('Space');
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(56);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(70);
   await expect(page.locator('#battle-msg')).toContainText('heavy');
   await expect(page.locator('#battle-screen')).not.toHaveClass(/charging/);
 });
@@ -460,7 +462,7 @@ test('Mac keyboard cancels interrupted charges and does not activate focused gam
   expect(await page.evaluate(() => actionCombat.energy)).toBe(0);
   await page.locator('#action-exit').focus();
   await page.keyboard.press('Space');
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   expect(await page.evaluate(() => Game.screen)).toBe('battle');
   expect(await page.evaluate(() => Game.busy)).toBeFalsy();
   await page.waitForTimeout(300);
@@ -468,6 +470,6 @@ test('Mac keyboard cancels interrupted charges and does not activate focused gam
   await page.evaluate(() => document.querySelector('#attack-dialog').showModal());
   await page.waitForTimeout(600);
   await page.keyboard.up('Space');
-  expect(await page.evaluate(() => actionCombat.energy)).toBe(22);
+  expect(await page.evaluate(() => actionCombat.energy)).toBe(28);
   await expect(page.locator('#battle-screen')).not.toHaveClass(/charging/);
 });

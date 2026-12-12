@@ -20,6 +20,8 @@ function saveGame(releasedId = null) {
       leagueUnlocked: Game.leagueUnlocked,
       hardMode: Game.hardMode,
       combatMode: Game.combatMode,
+      opponentBlockChance: Game.opponentBlockChance,
+      opponentBlockCooldown: Game.opponentBlockCooldown,
       region: Game.region,
       gameMinutes: getGameMinutes(),
       stones: Game.stones,
@@ -52,6 +54,8 @@ async function loadGame() {
     Game.leagueUnlocked = state.leagueUnlocked || false;
     Game.hardMode = state.hardMode || false;
     Game.combatMode = state.combatMode === 'action' ? 'action' : 'simple';
+    Game.opponentBlockChance = Number.isFinite(state.opponentBlockChance) ? Math.max(0, Math.min(100, state.opponentBlockChance)) : 50;
+    Game.opponentBlockCooldown = Number.isFinite(state.opponentBlockCooldown) ? Math.max(0, Math.min(10, state.opponentBlockCooldown)) : 1;
   }
 
   if (leagueState) {

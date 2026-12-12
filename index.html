@@ -22,6 +22,16 @@
       <button id="menu-btn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="menu-dropdown">☰</button>
       <div id="menu-dropdown">
         <label class="menu-item">Combat <select id="combat-mode" aria-label="Combat mode"><option value="simple">Simple Mode</option><option value="action">Action Mode</option></select></label>
+        <details class="combat-settings">
+          <summary>Action battle settings</summary>
+          <form id="combat-settings-form">
+            <label>Opponent block chance (%) <input id="opponent-block-chance" type="number" min="0" max="100" step="1" value="50" required></label>
+            <label>Block cooldown after attacking (seconds) <input id="opponent-block-cooldown" type="number" min="0" max="10" step="0.1" value="1" required></label>
+            <p>Blocks reduce damage by 75%. Opponents cannot block while winding up an attack.</p>
+            <button type="submit">Save battle settings</button>
+            <p id="combat-settings-status" role="status"></p>
+          </form>
+        </details>
         <button class="menu-item" id="menu-manual">📖 Manual</button>
         <form id="menu-time-form" class="menu-time">
           <label for="menu-time-input">Game time</label>
@@ -109,7 +119,7 @@
         <div id="action-energy" aria-label="Special energy"><i></i><i></i><i></i></div>
         <p id="action-status" role="status"></p>
         <div class="special-row"><button data-special="1">Green · 1</button><button data-special="2">Yellow · 2</button><button data-special="3">Red · 3</button></div>
-        <p class="action-help">Hold left: block · Tap right: light · Hold right: heavy<br>Swipe forward: dash / medium · Swipe back: evade<br>Keyboard: Hold ← block · Tap Space light · Hold/release Space heavy<br>→ dash / medium · 1 / 2 / 3 special</p>
+        <p class="action-help">Hold left: block · Tap right: light · Hold right: heavy<br>Swipe forward: dash / medium · Swipe back: evade<br>Damage: Light 20% · Dash 30% · Heavy 100%<br>Keyboard: Hold ← block · Tap Space light · Hold/release Space heavy<br>→ dash / medium · 1 / 2 / 3 special</p>
         <button id="action-catch">Catch</button><button id="action-exit">Retreat</button>
       </div>
       <div id="battle-actions">

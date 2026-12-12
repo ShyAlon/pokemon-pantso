@@ -1,10 +1,17 @@
 /* Action combat uses the encounter's existing Pokémon and health display. */
 #combat-mode { max-width: 145px; padding: 8px; border-radius: 8px; background: #242943; color: white; }
+.combat-settings { padding: 12px 20px; border-top: 1px solid #ffffff20; font-size: 13px; }
+.combat-settings summary { cursor: pointer; padding: 6px 0; }
+.combat-settings form { display: grid; gap: 10px; padding-top: 12px; }
+.combat-settings label { display: grid; gap: 5px; }
+.combat-settings input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #718096; border-radius: 6px; background: #242943; color: white; }
+.combat-settings p { font-size: 11px; line-height: 1.5; color: #c2d1e0; }
+.combat-settings button { padding: 10px; border: 1px solid #718096; border-radius: 6px; background: #33445d; color: white; cursor: pointer; }
 #action-controls { padding: 8px 16px; text-align: center; background: #10182b; }
 #action-controls[hidden] { display: none; }
 .action-mode #battle-actions { display: none; }
-.action-mode #battle-arena { touch-action: none; background: radial-gradient(ellipse at 50% 100%, #718475, #26364b 60%, #111c30); overflow: hidden; }
-.action-mode #battle-arena::after { content: 'HOLD TO BLOCK'; position: absolute; left: 8px; top: 45%; font-size: 10px; color: #b6d6e5; pointer-events: none; }
+.action-mode #battle-arena { touch-action: none; background: #26364b var(--action-backdrop) center center / cover no-repeat; overflow: hidden; }
+.action-mode #battle-arena::after { content: 'HOLD TO BLOCK'; position: absolute; left: 8px; top: 45%; padding: 4px 6px; border-radius: 4px; background: #10182bba; font-size: 10px; color: #d9efff; pointer-events: none; }
 .action-mode.blocking #ally-sprite { filter: drop-shadow(0 0 15px #7dd3fc); outline: 3px solid #7dd3fcaa; border-radius: 50%; }
 #action-energy { display: flex; gap: 4px; height: 14px; margin-bottom: 6px; }
 #action-energy i { flex: 1; background: linear-gradient(to right, #4ade80 var(--fill,0%), #293346 var(--fill,0%)); border-radius: 3px; }
@@ -23,7 +30,7 @@
 .action-mode .pokemon-sprite { position: absolute; bottom: 14%; transition: translate .08s linear; will-change: transform, translate; width: clamp(105px, 22vw, 200px); height: clamp(105px, 22vw, 200px); min-width: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
 .action-mode .pokemon-rendered-image { width: 100%; height: 100%; filter: drop-shadow(0 14px 5px #0008); pointer-events: none; }
 .action-mode .info-icon { top: 4px; right: 0; }
-.action-mode .battle-ground { height: 25%; background: linear-gradient(#768e7d, #33413a); }
+.action-mode .battle-ground { height: 25%; background: linear-gradient(transparent, #10182b30); border: 0; border-radius: 0; pointer-events: none; }
 .action-mode.enemy-blocking #enemy-sprite { filter: drop-shadow(0 0 12px #7dd3fc); outline: 2px solid #7dd3fc88; }
 @media (max-height: 550px) { .action-help { display: none; } #action-controls { padding: 4px 12px; } .special-row { margin: 3px 0; } .action-mode .pokemon-sprite { bottom: 4%; width: 100px; height: 100px; } }
 

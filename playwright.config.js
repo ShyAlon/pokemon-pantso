@@ -22,12 +22,12 @@ export default defineConfig({
   projects: [
     {
       name: 'ipad-webkit',
-      testMatch: /(?:ipad|action)\.spec\.js/,
+      testMatch: /(?:ipad|action(?:-regions)?)\.spec\.js/,
       use: { ...devices['iPad Pro 11'], browserName: 'webkit' },
     },
     {
       name: 'ipad-chrome',
-      testMatch: /(?:ipad|action)\.spec\.js/,
+      testMatch: /(?:ipad|action(?:-regions)?)\.spec\.js/,
       use: { ...devices['iPad Pro 11'], browserName: 'chromium', channel: 'chrome' },
     },
     {

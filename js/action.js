@@ -30,9 +30,15 @@ function startActionCombat() {
   const now = performance.now();
   actionCombat = {
     battle, playerX: .24, enemyX: .76, playerVelocity: 0, enemyVelocity: 0,
-    enemyStunUntil: 0, lastFrame: now, energy: battle.actionEnergy || 0, enemyEnergy: 0,
+    enemyStunUntil: 0, enemyLastAttack: battle.enemyLastAttack ?? -Infinity,
+    enemyBlocking: false, enemyBlockUntil: 0, lastFrame: now, energy: battle.actionEnergy || 0, enemyEnergy: 0,
     blockKeys: new Set(), spacePressedAt: null, combo: 0, lastHit: 0, ready: 0, nextEnemy: now + 1800, block: false, evade: 0, pointer: null,
   };
+  const arena = $('#battle-arena');
+  const region = currentRegion().name;
+  arena.dataset.region = region;
+  const backdrop = new URL(`sprites/backdrops/${region.toLowerCase()}.svg`, document.baseURI);
+  arena.style.setProperty('--action-backdrop', `url("${backdrop.href}")`);
   $('#battle-screen').classList.add('action-mode');
   $('#action-controls').hidden = false;
   $('#combat-mode').disabled = false;
@@ -88,13 +94,19 @@ function actionAttack(kind, tier = 0) {
   const heavy = kind === 'heavy';
   getActionUI().screen.classList.remove('charging');
   if (kind === 'medium') playActionDash('player');
-  const scale = tier ? [0, 2.4, 4.2, 6.5][tier] : heavy ? 1.6 : kind === 'medium' ? 1 : .55;
+  const heavyScale = 1.6;
+  const scale = tier ? [0, 2.4, 4.2, 6.5][tier] : heavyScale * (heavy ? 1 : kind === 'medium' ? .3 : .2);
   // Movement stops at the opponent's body; only landed hits impart knockback.
   moveActionFighter('player', Math.max(a.playerX + (kind === 'medium' ? .14 : .025), a.enemyX - actionBodyGap() - (tier ? .12 : .01)));
-  const blocked = a.enemyBlocking && !heavy && !tier;
+  // Roll for each incoming attack, rather than only after the enemy attacks.
+  const blocked = !a.warning && now >= a.enemyStunUntil &&
+    now - a.enemyLastAttack >= Game.opponentBlockCooldown * 1000 &&
+    Math.random() < Game.opponentBlockChance / 100;
+  a.enemyBlocking = blocked;
+  a.enemyBlockUntil = blocked ? now + 300 : 0;
   const damage = Math.round(Game.getEffectiveStats(pokemon).damage * scale * eff.multiplier * (blocked ? .25 : 1));
   a.ready = now + (tier ? 1000 : heavy ? 850 : kind === 'medium' ? 450 : 260);
-  a.energy = tier ? a.energy - tier * 100 : Math.min(300, a.energy + (heavy ? 34 : 22));
+  a.energy = tier ? a.energy - tier * 100 : Math.min(300, a.energy + (heavy ? 42 : 28));
   a.combo = now - a.lastHit < 1800 ? a.combo + 1 : 1;
   a.lastHit = now;
   a.block = false;
@@ -123,6 +135,7 @@ function actionTick() {
     a.nextEnemy = now + 1400; a.lastFrame = now; return;
   }
   const elapsed = Math.min(100, now - a.lastFrame);
+  if (now >= a.enemyBlockUntil) a.enemyBlocking = false;
   a.lastFrame = now;
   stepActionPhysics(elapsed / 1000);
   // Locomotion cannot cancel the momentum or recovery from a hit.
@@ -144,12 +157,14 @@ function actionTick() {
       const eff = getTypeEffectiveness([getSpecies(a.battle.enemy.speciesId).types[0]], getSpecies(pokemon.speciesId).types);
       const evaded = now < a.evade || a.enemyX - a.playerX > actionBodyGap() + .12;
       const blocked = a.block && !a.enemyHeavy;
-      const damage = evaded ? 0 : Math.round(a.battle.enemy.damage * eff.multiplier * (a.enemySpecial ? 1 + a.enemySpecial * .65 : a.enemyHeavy ? 1.5 : 1) * (blocked ? .2 : 1));
+      const heavyScale = 1.5;
+      const scale = a.enemySpecial ? 1 + a.enemySpecial * .65 : heavyScale * (a.enemyHeavy ? 1 : .2);
+      const damage = evaded ? 0 : Math.round(a.battle.enemy.damage * eff.multiplier * scale * (blocked ? .2 : 1));
       const hpBefore = pokemon.currentHp;
       pokemon.currentHp = Math.max(0, pokemon.currentHp - damage);
       recordCaptureDamage(a.battle, hpBefore - pokemon.currentHp);
       a.enemyEnergy = a.enemySpecial ? a.enemyEnergy - a.enemySpecial * 100 : a.enemyEnergy + 25;
-      a.energy = Math.min(300, a.energy + (damage ? 15 : 0));
+      a.energy = Math.min(300, a.energy + (damage ? 20 : 0));
       a.combo = 0;
       $('#battle-msg').textContent = `${evaded ? 'Evaded!' : blocked ? 'Blocked!' : 'Hit!'} −${damage} HP`;
       playActionStrike('enemy', { kind: a.enemyHeavy ? 'heavy' : 'light', tier: a.enemySpecial, type: getSpecies(a.battle.enemy.speciesId).types[0], damage, blocked, evaded });
@@ -158,7 +173,8 @@ function actionTick() {
         a.ready = Math.max(a.ready, now + (blocked ? 80 : 250));
       }
       a.nextEnemy = now + 1500 + Math.random() * 800;
-      a.enemyBlocking = Math.random() < .35;
+      a.enemyBlocking = false;
+      a.enemyLastAttack = a.battle.enemyLastAttack = now;
       if (pokemon.currentHp <= 0) {
         const replacement = Game.getBattleReadyPokemon(pokemon.id)[0];
         if (!replacement) { (Game.leagueBattle ? endLeagueBattle : endBattle)('loss'); return; }
@@ -181,6 +197,7 @@ function actionEvade() {
   playActionDash('player', true);
 }
 function setupActionCombat() {
+  setupCombatSettings();
   const mode = $('#combat-mode');
   mode.value = Game.combatMode;
   mode.addEventListener('change', async () => {
@@ -252,6 +269,32 @@ function setupActionCombat() {
   window.addEventListener('blur', releaseActionInput);
   window.addEventListener('pagehide', releaseActionInput);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseActionInput(); });
+}
+
+function setupCombatSettings() {
+  const chance = $('#opponent-block-chance');
+  const cooldown = $('#opponent-block-cooldown');
+  chance.value = Game.opponentBlockChance;
+  cooldown.value = Game.opponentBlockCooldown;
+  $('#combat-settings-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const previous = [Game.opponentBlockChance, Game.opponentBlockCooldown];
+    Game.opponentBlockChance = Number(chance.value);
+    Game.opponentBlockCooldown = Number(cooldown.value);
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      await saveGame();
+      $('#combat-settings-status').textContent = 'Battle settings saved.';
+    } catch {
+      [Game.opponentBlockChance, Game.opponentBlockCooldown] = previous;
+      $('#combat-settings-status').textContent = 'Could not save settings. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 function actionCombatPaused() {
